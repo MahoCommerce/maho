@@ -21,29 +21,32 @@ class Maho_PriceHistory_Block_Notice extends Mage_Core_Block_Template
         $this->setTemplate('pricehistory/notice.phtml');
     }
 
-    public function setReference(Maho_PriceHistory_Model_Reference $reference): static
-    {
-        return $this->setData('reference', $reference);
-    }
-
     /**
-     * 0 when the history is shorter than the period
+     * The number of days that the notice names, or 0 when the history is shorter than the period. In report mode, the
+     * notice always names the full period, because the merchant is responsible for the text.
      */
     public function getPeriodDays(): int
     {
+        $helper = Mage::helper('pricehistory');
+        if ($helper->isNoticeEnabledInReportMode()) {
+            return $helper->getPeriodDays(Mage::app()->getStore()->getWebsiteId());
+        }
         return (int) $this->getProduct()?->getCrossedOutPricePeriodDays();
     }
 
     /**
      * The crossed-out price in the currency and with the tax and the FPT of the page, or null when the notice shows
-     * no amount. A product with options shows none, because an option changes the crossed-out price on the page.
+     * no amount. The notice shows no amount in two cases:
+     * - The product has options, because an option changes the crossed-out price on the page.
+     * - The store uses report mode, because the crossed-out price does not come from the history.
      */
     public function getAmountHtml(): ?string
     {
         $product = $this->getProduct();
         $crossedOutPrice = $product?->getCrossedOutPrice();
         if ($product === null || $crossedOutPrice === null || $product->getHasOptions()
-            || !Mage::helper('pricehistory')->noticeShowsAmount()) {
+            || !Mage::helper('pricehistory')->noticeShowsAmount()
+            || Mage::helper('pricehistory')->isNoticeEnabledInReportMode()) {
             return null;
         }
         $store = Mage::app()->getStore();

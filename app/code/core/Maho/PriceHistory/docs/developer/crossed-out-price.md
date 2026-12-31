@@ -43,7 +43,7 @@ A theme with its own `catalog/product/price.phtml` must do two things:
 <?php $this->setData('shows_crossed_out_price', true) ?>
 ```
 
-The value counts for one render. Without this value, the store does not add the lowest price note.
+The value counts for one render. Without this value, the store does not add the lowest price notice.
 
 ## Events
 

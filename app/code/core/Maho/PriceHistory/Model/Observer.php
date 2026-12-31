@@ -57,8 +57,7 @@ class Maho_PriceHistory_Model_Observer
         if (!$product instanceof Mage_Catalog_Model_Product) {
             return;
         }
-        $reference = $product->getData(Maho_PriceHistory_Model_Applier::DATA_KEY_REFERENCE);
-        if (!$reference instanceof Maho_PriceHistory_Model_Reference || !Mage::helper('pricehistory')->isNoticeEnabled()) {
+        if (!$this->canShowNotice($product)) {
             return;
         }
 
@@ -68,9 +67,41 @@ class Maho_PriceHistory_Model_Observer
             return;
         }
         $notice = $block->getLayout()->createBlock('pricehistory/notice')
-            ->setProduct($product)
-            ->setReference($reference);
+            ->setProduct($product);
         $transport->setHtml($html . $notice->toHtml());
+    }
+
+    protected function canShowNotice(Mage_Catalog_Model_Product $product): bool
+    {
+        $helper = Mage::helper('pricehistory');
+        if ($helper->isNoticeEnabledInReportMode()) {
+            return $this->canShowNoticeInReportMode($product);
+        }
+        return $helper->isNoticeEnabled()
+            && $product->getData(Maho_PriceHistory_Model_Applier::DATA_KEY_REFERENCE) instanceof Maho_PriceHistory_Model_Reference;
+    }
+
+    /**
+     * The merchant sets the crossed-out price, so hide the notice when the history shows a lower price.
+     */
+    protected function canShowNoticeInReportMode(Mage_Catalog_Model_Product $product): bool
+    {
+        if (!$product->hasData(Maho_PriceHistory_Model_Applier::DATA_KEY_REFERENCE)) {
+            return false;
+        }
+        $reference = $product->getData(Maho_PriceHistory_Model_Applier::DATA_KEY_REFERENCE);
+        if ($reference === null) {
+            return true;
+        }
+
+        $hasCurrentReduction = $reference->getIsReduced()
+            && abs((float) $reference->getFinalPrice() - (float) $product->getFinalPrice()) < 0.005;
+        if (!$hasCurrentReduction) {
+            return false;
+        }
+
+        $lowestPrice = $reference->getLowestPrice();
+        return $lowestPrice === null || (float) $product->getCrossedOutPrice() - $lowestPrice < 0.005;
     }
 
     #[Maho\Config\Observer('rss_catalog_special_collection_prepare', area: 'frontend', id: 'pricehistory_rss_special_collection')]

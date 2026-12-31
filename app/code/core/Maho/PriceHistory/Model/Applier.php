@@ -39,7 +39,8 @@ class Maho_PriceHistory_Model_Applier
     {
         $store ??= Mage::app()->getStore();
         $helper = Mage::helper('pricehistory');
-        if ($store->isAdmin() || !$helper->isOverrideEnabled($store)) {
+        $isOverride = $helper->isOverrideEnabled($store);
+        if ($store->isAdmin() || (!$isOverride && !$helper->isNoticeEnabledInReportMode($store))) {
             return;
         }
 
@@ -65,6 +66,10 @@ class Maho_PriceHistory_Model_Applier
                 }
                 continue;
             }
+            if (!$isOverride) {
+                $this->loadHistoryForNotice($productsById, $websiteId, $groupId);
+                continue;
+            }
             $references = $this->loadReferences($websiteId, $groupId, array_keys($productsById));
             $periodDays = $helper->getPeriodDays($websiteId);
             foreach ($productsById as $productId => $sameProducts) {
@@ -78,6 +83,29 @@ class Maho_PriceHistory_Model_Applier
                         ->setCrossedOutPricePeriodDays($reference?->getCoverageComplete() ? $periodDays : 0);
                     $product->setData(self::DATA_KEY_REFERENCE, $reference);
                 }
+            }
+        }
+    }
+
+    /**
+     * Load the history row of each product for the notice, and do not change the prices.
+     *
+     * @param array<int, list<Mage_Catalog_Model_Product>> $productsById
+     */
+    protected function loadHistoryForNotice(array $productsById, int $websiteId, int $customerGroupId): void
+    {
+        if (!$this->areReferencesCurrent($websiteId)) {
+            foreach (array_merge(...$productsById) as $product) {
+                $product->unsetData(self::DATA_KEY_REFERENCE);
+            }
+            return;
+        }
+
+        $references = $this->loadReferences($websiteId, $customerGroupId, array_keys($productsById));
+        foreach ($productsById as $productId => $sameProducts) {
+            foreach ($sameProducts as $product) {
+                // null means that the product has no history. A missing key means that the history is outdated.
+                $product->setData(self::DATA_KEY_REFERENCE, $references[$productId] ?? null);
             }
         }
     }

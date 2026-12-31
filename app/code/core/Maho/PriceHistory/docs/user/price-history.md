@@ -9,7 +9,7 @@ admin_pages: [catalog_pricehistory, catalog_product/edit, system_config/edit]
 The `Maho_PriceHistory` module records the price that shoppers see for each product. When the store announces a reduction, it crosses out the lowest price of the period before the reduction, and it computes the discount from that price.
 
 !!! info "Why this exists"
-    The **EU Omnibus Directive (2019/2161)** added Article 6a to the Price Indication Directive. A shop that announces a price reduction must show the prior price: the lowest price that it applied in the **30 days** before the reduction. The **Court of Justice of the EU (case C-330/23, 26 September 2024)** decided that the announced reduction itself, for example a percentage, must be computed from that prior price. A separate note next to a higher crossed-out price is not enough.
+    The **EU Omnibus Directive (2019/2161)** added Article 6a to the Price Indication Directive. A shop that announces a price reduction must show the prior price: the lowest price that it applied in the **30 days** before the reduction. The **Court of Justice of the EU (case C-330/23, 26 September 2024)** decided that the announced reduction itself, for example a percentage, must be computed from that prior price. A separate notice next to a higher crossed-out price is not enough.
 
 !!! warning "Not legal advice"
     Maho gives you a tool. Confirm the rules for each country where you sell with your own counsel.
@@ -26,9 +26,9 @@ With the history on, a product with a special price or a catalog price rule show
 
 Example: a product costs €100 for months. On 1 March its special price is €90. On 10 March the special price goes down to €80. The page crosses out **€90**, not €100, and the badge shows **-11%**.
 
-A note follows the crossed-out price: **"Lowest price in the 30 days before the reduction: €90.00"**. When the history is shorter than the period, the note is **"Lowest recorded price before the reduction"**, because the store cannot name 30 days. The note has no amount for a product with options, because an option changes the crossed-out price on the page.
+A notice follows the crossed-out price: **"Lowest price in the 30 days before the reduction: €90.00"**. When the history is shorter than the period, the notice is **"Lowest recorded price before the reduction"**, because the store cannot name 30 days. The notice has no amount for a product with options, because an option changes the crossed-out price on the page.
 
-![A product page that crosses out €39.00, with the discount of 10 % and the note about the lowest price of the 30 days before the reduction](images/price-history-storefront.webp)
+![A product page that crosses out €39.00, with the discount of 10 % and the notice about the lowest price of the 30 days before the reduction](images/price-history-storefront.webp)
 
 The same price shows on the product page and its Markdown version, in the category and search lists, in widgets, in the related products, in the price alert and stock alert emails, in the RSS feed of special prices, in the product page script that updates the price when the shopper selects an option, in the [REST and GraphQL API](#api) and in the [Feed Manager](feed-manager.md) feeds.
 
@@ -57,13 +57,14 @@ The history starts when you enable it. A product that is already reduced at that
 | **Enable** | Store view | No | Records the prices of the website of the store view and changes the prices that it shows. |
 | **Period (days)** | Website | 30 | The number of days before a reduction in which the store finds the lowest price. The EU Omnibus Directive requires at least 30. The configuration page shows a warning for a shorter period. |
 | **Customer Groups** | Website | NOT LOGGED IN, General | Select every group of consumers. The store records a history for each one. A group that you do not select, such as wholesale, keeps the regular crossed-out price, which the directive does not allow for consumers. |
-| **Crossed-Out Price** | Store view | Cross out the lowest price of the period | **Record and report only** keeps the prices of the store and only fills the history and the report. |
+| **Crossed-Out Price** | Store view | Cross out the lowest price of the period | **Cross out the lowest price of the period** changes the crossed-out price and the discount. **Record and report only** changes no price. It only fills the history and the report. |
 | **When the History Is Shorter Than the Period** | Website | Show no crossed-out price | See below. |
 | **Show the Lowest Price Notice** | Store view | Yes | Shows "Lowest price in the 30 days before the reduction" after a crossed-out price. |
-| **Show the Amount in the Notice** | Store view | Yes | Adds the amount: "Lowest price in the 30 days before the reduction: €90.00". The Polish authority requires the amount next to the note. |
+| **Show the Amount in the Notice** | Store view | Yes | Adds the amount: "Lowest price in the 30 days before the reduction: €90.00". The Polish authority requires the amount in the notice. |
+| **Show the Lowest Price Notice**, with **Record and report only** | Store view | No | Shows the same text, without an amount, under your own crossed-out price. See [The notice with Record and report only](#the-notice-with-record-and-report-only). |
 | **Keep the History (days)** | Global | 365 | The store deletes older rows every night. It always keeps two periods, and the price in effect at the start of the kept history. |
 
-A change of **Period (days)**, **Customer Groups** or **When the History Is Shorter Than the Period** marks the **Reference Prices** index as outdated. Until you reindex it, the store shows no crossed-out price on the websites that the change affects.
+A change of **Period (days)**, **Customer Groups** or **When the History Is Shorter Than the Period** marks the **Reference Prices** index as outdated. Until you reindex it, the store shows no crossed-out price on the websites that the change affects. With **Record and report only**, the store continues to show your own crossed-out price.
 
 ### When the history is shorter than the period
 
@@ -71,6 +72,29 @@ A product has a short history in the first days after you enable the history, an
 
 - **Show no crossed-out price**: the store shows only the final price. This is the safe choice.
 - **Use the recorded part of the period**: the store crosses out the lowest price that it recorded. Some member states allow a shorter period for a product that is on the market for less than 30 days. Check the rule of your country before you use this choice.
+
+### The notice with Record and report only
+
+Use this notice when your regular price is already the lowest price of the period. For example, your ERP calculates it.
+
+1. Set **Crossed-Out Price** to **Record and report only**.
+2. Set **Show the Lowest Price Notice** to **Yes**.
+
+The store shows **"Lowest price in the 30 days before the reduction."** under your crossed-out price. The notice has no amount. Your prices and your discount do not change.
+
+!!! warning "You are responsible for this text"
+    Maho does not calculate your crossed-out price. If it is higher than the lowest price of the period, it does not comply with the directive, even with the notice.
+
+If a product has no lowest price in the history yet, the store shows the notice. This is normal in the first days after you enable the history.
+
+The store hides the notice in these cases:
+
+- The history has a lower price than your crossed-out price. To find these products, open the [Price Reductions](#price-reductions) report and look for **Yes** in **Regular Price Above the Lowest Price**.
+- The history has a price for the product, but it does not have the current reduction yet.
+- The **Reference Prices** index is outdated.
+- The customer group of the shopper is not in **Customer Groups**.
+
+For a **configurable product**, the store checks only the price of the parent. If an option changes the price, check the price of each variant yourself.
 
 ### Other announcements of a reduction
 
@@ -87,7 +111,7 @@ The directive applies to every announcement of a reduction, not only to the pric
 - A special price that starts or ends on a date changes the index at the nightly reindex. The history records the change at that time. Between midnight and that reindex, the page shows the new price with no crossed-out price.
 - The reduction starts when the store starts to show the current final price below the regular price. A change of the regular price alone does not start a new reduction. The period is the number of days before that time, in UTC. The lowest price is the lowest final price that was in effect at any moment of the period, the price that was in effect when the period started included.
 - When the store stops recording a website or a customer group, and a price changes in that time, the history of that product starts again. The history cannot show a price that the store did not record.
-- A **configurable product** has a history for the price of the parent and for the price of each option. When the shopper selects a variant, the page crosses out the lowest price of that variant. It hides the crossed-out price, the discount and the note when the store must announce no reduction for that variant. The history of a variant starts when its last option value appears on the product.
+- A **configurable product** has a history for the price of the parent and for the price of each option. When the shopper selects a variant, the page crosses out the lowest price of that variant. It hides the crossed-out price, the discount and the notice when the store must announce no reduction for that variant. The history of a variant starts when its last option value appears on the product.
 - When a website calculates its prices with a **currency rate** (**Catalog Price Scope** set to **Website**), a change of the rate changes the final price. For the history, this is a new price, so a running reduction can disappear. Set the prices of the website by hand to prevent this.
 - A **bundle** crosses out the lowest price of its lowest configuration, next to the "From" price, while its **Special Price** runs. The price with the selected options shows no crossed-out price. Without the price history, a bundle never shows a crossed-out price.
 - A **grouped product** shows no crossed-out price. Each product of a grouped product shows its own price box with its own history.

@@ -9,7 +9,7 @@
 declare(strict_types=1);
 
 /**
- * Warn when a store in the EU does not record its prices, when the period is too short, and when the price index does not update on save.
+ * The warnings at the top of the price history settings.
  */
 class Maho_PriceHistory_Block_Adminhtml_System_Config_Warnings extends Mage_Adminhtml_Block_Abstract implements \Maho\Data\Form\Element\Renderer\RendererInterface
 {
@@ -25,7 +25,7 @@ class Maho_PriceHistory_Block_Adminhtml_System_Config_Warnings extends Mage_Admi
         foreach ($warnings as $warning) {
             $items .= '<li class="warning-msg"><ul><li><span>' . $this->escapeHtml($warning) . '</span></li></ul></li>';
         }
-        return sprintf('<div class="config-row" id="row_%s"><ul class="messages">%s</ul></div>', $element->getHtmlId(), $items);
+        return sprintf('<div class="config-row nested" id="row_%s"><ul class="messages">%s</ul></div>', $element->getHtmlId(), $items);
     }
 
     /**
@@ -45,6 +45,11 @@ class Maho_PriceHistory_Block_Adminhtml_System_Config_Warnings extends Mage_Admi
         $periodDays = (int) $this->getScopeConfig(Maho_PriceHistory_Helper_Data::XML_PATH_PERIOD_DAYS);
         if ($enabled && $periodDays > 0 && $periodDays < Maho_PriceHistory_Helper_Data::DEFAULT_PERIOD_DAYS) {
             $warnings[] = $helper->__('The period is shorter than 30 days. The EU Omnibus Directive requires at least 30 days. Some countries allow a shorter period, for example for a new product.');
+        }
+
+        if ($enabled && $this->getScopeConfig(Maho_PriceHistory_Helper_Data::XML_PATH_DISPLAY_MODE) === Maho_PriceHistory_Helper_Data::DISPLAY_MODE_REPORT_ONLY
+            && $this->getScopeConfig(Maho_PriceHistory_Helper_Data::XML_PATH_SHOW_NOTICE_IN_REPORT_MODE)) {
+            $warnings[] = $helper->__('The lowest price notice is on, but Maho does not calculate your crossed-out price. Make sure that it is the lowest price of the period. A higher crossed-out price does not comply with the EU Omnibus Directive, even with the notice.');
         }
 
         $process = Mage::getSingleton('index/indexer')->getProcessByCode('catalog_product_price');
