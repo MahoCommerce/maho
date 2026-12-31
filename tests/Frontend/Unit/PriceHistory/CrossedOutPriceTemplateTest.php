@@ -216,7 +216,7 @@ describe('the notice in report mode', function () use ($product, $render, $money
     $config = [
         Maho_PriceHistory_Helper_Data::XML_PATH_ENABLED => '1',
         Maho_PriceHistory_Helper_Data::XML_PATH_DISPLAY_MODE => Maho_PriceHistory_Helper_Data::DISPLAY_MODE_REPORT_ONLY,
-        Maho_PriceHistory_Helper_Data::XML_PATH_REPORT_ONLY_NOTICE => '1',
+        Maho_PriceHistory_Helper_Data::XML_PATH_SHOW_NOTICE_IN_REPORT_MODE => '1',
     ];
     $original = [];
 
@@ -234,13 +234,13 @@ describe('the notice in report mode', function () use ($product, $render, $money
         }
     });
 
-    $withRow = static fn(?float $lowestPrice, float $finalPrice = 80.0, bool $isReduced = true): Mage_Catalog_Model_Product => $product()->setData(
+    $withHistory = static fn(?float $lowestPrice, float $finalPrice = 80.0, bool $isReduced = true): Mage_Catalog_Model_Product => $product()->setData(
         Maho_PriceHistory_Model_Applier::DATA_KEY_REFERENCE,
         Mage::getModel('pricehistory/reference')->setFinalPrice($finalPrice)->setLowestPrice($lowestPrice)->setIsReduced($isReduced),
     );
 
-    it('keeps the prices of the store and names the period without an amount', function () use ($withRow, $render, $money): void {
-        $html = $render($withRow(100.0));
+    it('shows the notice without an amount, and does not change the prices', function () use ($withHistory, $render, $money): void {
+        $html = $render($withHistory(100.0));
 
         expect($html)->toContain($money(100.0))
             ->toContain('-20%')
@@ -248,17 +248,17 @@ describe('the notice in report mode', function () use ($product, $render, $money
             ->not->toContain('before the reduction:');
     });
 
-    it('shows only when the history does not disprove the statement', function (Closure $getProduct, bool $shows) use ($render): void {
+    it('shows or hides the notice from the history of the product', function (Closure $getProduct, bool $shows) use ($render): void {
         $html = $render($getProduct());
 
         expect($html)->toContain('old-price')
             ->and(str_contains($html, 'price-history-notice'))->toBe($shows);
     })->with([
-        'the row has no lowest price' => [fn(): Mage_Catalog_Model_Product => $withRow(null), true],
-        'the product has no row' => [fn(): Mage_Catalog_Model_Product => $product()->setData(Maho_PriceHistory_Model_Applier::DATA_KEY_REFERENCE, null), true],
-        'the crossed-out price is above the lowest price' => [fn(): Mage_Catalog_Model_Product => $withRow(90.0), false],
-        'the row belongs to the previous price' => [fn(): Mage_Catalog_Model_Product => $withRow(null, 85.0), false],
-        'the row has the same price without a reduction' => [fn(): Mage_Catalog_Model_Product => $withRow(100.0, 80.0, false), false],
-        'the rows are outdated or the customer group is not tracked' => [$product, false],
+        'the history has no lowest price yet' => [fn(): Mage_Catalog_Model_Product => $withHistory(null), true],
+        'the product has no history' => [fn(): Mage_Catalog_Model_Product => $product()->setData(Maho_PriceHistory_Model_Applier::DATA_KEY_REFERENCE, null), true],
+        'the history has a lower price than the crossed-out price' => [fn(): Mage_Catalog_Model_Product => $withHistory(90.0), false],
+        'the history has only the previous price' => [fn(): Mage_Catalog_Model_Product => $withHistory(null, 85.0), false],
+        'the history has the price, but no reduction' => [fn(): Mage_Catalog_Model_Product => $withHistory(100.0, 80.0, false), false],
+        'the history is outdated, or the customer group is not tracked' => [$product, false],
     ]);
 });

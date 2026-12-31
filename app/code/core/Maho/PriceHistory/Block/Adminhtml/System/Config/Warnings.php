@@ -48,8 +48,8 @@ class Maho_PriceHistory_Block_Adminhtml_System_Config_Warnings extends Mage_Admi
         }
 
         if ($enabled && $this->getScopeConfig(Maho_PriceHistory_Helper_Data::XML_PATH_DISPLAY_MODE) === Maho_PriceHistory_Helper_Data::DISPLAY_MODE_REPORT_ONLY
-            && $this->getScopeConfig(Maho_PriceHistory_Helper_Data::XML_PATH_REPORT_ONLY_NOTICE)) {
-            $warnings[] = $helper->__('The store shows the lowest price notice next to its own crossed-out price. You are responsible for this statement. Under the EU Omnibus Directive, the notice does not make a higher crossed-out price compliant.');
+            && $this->getScopeConfig(Maho_PriceHistory_Helper_Data::XML_PATH_SHOW_NOTICE_IN_REPORT_MODE)) {
+            $warnings[] = $helper->__('The lowest price notice is on, but Maho does not calculate your crossed-out price. Make sure that it is the lowest price of the period. A higher crossed-out price does not comply with the EU Omnibus Directive, even with the notice.');
         }
 
         $process = Mage::getSingleton('index/indexer')->getProcessByCode('catalog_product_price');

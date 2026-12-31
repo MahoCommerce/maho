@@ -74,19 +74,32 @@ class Maho_PriceHistory_Model_Observer
     protected function canShowNotice(Mage_Catalog_Model_Product $product): bool
     {
         $helper = Mage::helper('pricehistory');
-        $reference = $product->getData(Maho_PriceHistory_Model_Applier::DATA_KEY_REFERENCE);
-        if (!$helper->isReportOnlyNoticeEnabled()) {
-            return $reference instanceof Maho_PriceHistory_Model_Reference && $helper->isNoticeEnabled();
+        if ($helper->isNoticeEnabledInReportMode()) {
+            return $this->canShowNoticeInReportMode($product);
         }
-        if ($reference === null) {
-            return $product->hasData(Maho_PriceHistory_Model_Applier::DATA_KEY_REFERENCE);
-        }
-        // A row from before the current reduction says nothing about it
-        if (!$reference->getIsReduced()
-            || abs((float) $reference->getFinalPrice() - (float) $product->getFinalPrice()) >= 0.005) {
+        return $helper->isNoticeEnabled()
+            && $product->getData(Maho_PriceHistory_Model_Applier::DATA_KEY_REFERENCE) instanceof Maho_PriceHistory_Model_Reference;
+    }
+
+    /**
+     * The merchant sets the crossed-out price, so hide the notice when the history shows a lower price.
+     */
+    protected function canShowNoticeInReportMode(Mage_Catalog_Model_Product $product): bool
+    {
+        if (!$product->hasData(Maho_PriceHistory_Model_Applier::DATA_KEY_REFERENCE)) {
             return false;
         }
-        // The store must not publish a statement that its own history disproves
+        $reference = $product->getData(Maho_PriceHistory_Model_Applier::DATA_KEY_REFERENCE);
+        if ($reference === null) {
+            return true;
+        }
+
+        $hasCurrentReduction = $reference->getIsReduced()
+            && abs((float) $reference->getFinalPrice() - (float) $product->getFinalPrice()) < 0.005;
+        if (!$hasCurrentReduction) {
+            return false;
+        }
+
         $lowestPrice = $reference->getLowestPrice();
         return $lowestPrice === null || (float) $product->getCrossedOutPrice() - $lowestPrice < 0.005;
     }

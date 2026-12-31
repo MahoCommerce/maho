@@ -40,7 +40,7 @@ class Maho_PriceHistory_Model_Applier
         $store ??= Mage::app()->getStore();
         $helper = Mage::helper('pricehistory');
         $isOverride = $helper->isOverrideEnabled($store);
-        if ($store->isAdmin() || (!$isOverride && !$helper->isReportOnlyNoticeEnabled($store))) {
+        if ($store->isAdmin() || (!$isOverride && !$helper->isNoticeEnabledInReportMode($store))) {
             return;
         }
 
@@ -67,7 +67,7 @@ class Maho_PriceHistory_Model_Applier
                 continue;
             }
             if (!$isOverride) {
-                $this->setReportOnlyReferences($productsById, $websiteId, $groupId);
+                $this->loadHistoryForNotice($productsById, $websiteId, $groupId);
                 continue;
             }
             $references = $this->loadReferences($websiteId, $groupId, array_keys($productsById));
@@ -88,22 +88,24 @@ class Maho_PriceHistory_Model_Applier
     }
 
     /**
-     * The store keeps its prices. A product gets no value while the reference rows are outdated, so that the notice
-     * can tell this state from a product without a row, which gets null.
+     * Load the history row of each product for the notice, and do not change the prices.
      *
      * @param array<int, list<Mage_Catalog_Model_Product>> $productsById
      */
-    protected function setReportOnlyReferences(array $productsById, int $websiteId, int $customerGroupId): void
+    protected function loadHistoryForNotice(array $productsById, int $websiteId, int $customerGroupId): void
     {
-        $areCurrent = $this->areReferencesCurrent($websiteId);
+        if (!$this->areReferencesCurrent($websiteId)) {
+            foreach (array_merge(...$productsById) as $product) {
+                $product->unsetData(self::DATA_KEY_REFERENCE);
+            }
+            return;
+        }
+
         $references = $this->loadReferences($websiteId, $customerGroupId, array_keys($productsById));
         foreach ($productsById as $productId => $sameProducts) {
             foreach ($sameProducts as $product) {
-                if ($areCurrent) {
-                    $product->setData(self::DATA_KEY_REFERENCE, $references[$productId] ?? null);
-                } else {
-                    $product->unsetData(self::DATA_KEY_REFERENCE);
-                }
+                // null means that the product has no history. A missing key means that the history is outdated.
+                $product->setData(self::DATA_KEY_REFERENCE, $references[$productId] ?? null);
             }
         }
     }
