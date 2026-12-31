@@ -5947,11 +5947,11 @@ ol#cart-sidebar-reorder p.product-name {
   #my-orders-table tr.bundle.child td[data-rwd-label] {
     padding-left: 60px;
   }
-  #my-orders-table tbody:last-child tr:last-child td {
+  #my-orders-table tbody:last-of-type tr:last-child td {
     padding-bottom: 10px;
     border-bottom: 0;
   }
-  #my-orders-table tbody:last-child tr:last-child td:last-child {
+  #my-orders-table tbody:last-of-type tr:last-child td:last-child {
     padding-bottom: 15px;
   }
   #my-orders-table tfoot tr.shipping {
