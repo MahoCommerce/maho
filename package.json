@@ -48,7 +48,7 @@
         "tailwindcss": "^4.3.3"
     },
     "overrides": {
-        "glob": "^15.0.0",
+        "glob": "^15.0.20",
         "minimatch": "^11.0.8"
     }
 }
