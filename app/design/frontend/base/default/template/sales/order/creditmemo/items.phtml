@@ -33,9 +33,6 @@
             <th class="a-right wrap" data-rwd-label="<?= $this->__('Row Total') ?>"><?= $this->__('Row Total') ?></th>
         </tr>
     </thead>
-    <tfoot>
-       <?= $this->getTotalsHtml($_creditmemo) ?>
-    </tfoot>
     <?php $_items = $_creditmemo->getAllItems(); ?>
     <?php $_count = count($_items) ?>
     <?php foreach ($_items as $_item): ?>
@@ -46,6 +43,9 @@
         <?= $this->getItemHtml($_item) ?>
     </tbody>
     <?php endforeach ?>
+    <tfoot>
+       <?= $this->getTotalsHtml($_creditmemo) ?>
+    </tfoot>
 </table>
 <?= $this->getCommentsHtml($_creditmemo) ?>
 <?php endforeach ?>

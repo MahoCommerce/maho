@@ -22,20 +22,6 @@
             <th class="last"><?= Mage::helper('sales')->__('Action') ?></th>
         </tr>
     </thead>
-    <tfoot>
-        <tr>
-            <td>
-                <select name="carrier" class="select" style="width:110px" onchange="selectCarrier(this)">
-                    <?php foreach ($this->getCarriers() as $_code => $_name): ?>
-                    <option value="<?= $_code ?>"><?= $this->escapeHtml($_name) ?></option>
-                    <?php endforeach ?>
-                </select>
-            </td>
-            <td><input class="input-text" type="text" id="tracking_title" name="title" value=""></td>
-            <td><input class="input-text" type="text" id="tracking_number" name="number" value=""></td>
-            <td class="last"><?= $this->getSaveButtonHtml() ?></td>
-        </tr>
-    </tfoot>
 <?php if ($_tracks = $this->getShipment()->getAllTracks()): ?>
     <tbody>
     <?php $i = 0;
@@ -58,6 +44,20 @@
     <?php endforeach ?>
     </tbody>
 <?php endif ?>
+    <tfoot>
+        <tr>
+            <td>
+                <select name="carrier" class="select" style="width:110px" onchange="selectCarrier(this)">
+                    <?php foreach ($this->getCarriers() as $_code => $_name): ?>
+                    <option value="<?= $_code ?>"><?= $this->escapeHtml($_name) ?></option>
+                    <?php endforeach ?>
+                </select>
+            </td>
+            <td><input class="input-text" type="text" id="tracking_title" name="title" value=""></td>
+            <td><input class="input-text" type="text" id="tracking_number" name="number" value=""></td>
+            <td class="last"><?= $this->getSaveButtonHtml() ?></td>
+        </tr>
+    </tfoot>
 </table>
 </div>
 <script>

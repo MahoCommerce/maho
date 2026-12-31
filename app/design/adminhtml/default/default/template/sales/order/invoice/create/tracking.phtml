@@ -64,11 +64,6 @@ trackingControl = {
             <th class="last"><?= Mage::helper('sales')->__('Action') ?></th>
         </tr>
     </thead>
-    <tfoot>
-        <tr>
-            <td colspan="4" class="a-center last" style="padding:8px;"><?= $this->getChildHtml('add_button') ?></td>
-        </tr>
-    </tfoot>
     <tbody id="track_row_container">
         <tr id="track_row_template" class="template no-display">
             <td>
@@ -83,6 +78,11 @@ trackingControl = {
             <td class="last"><a href="#" onclick="trackingControl.deleteRow(event);return false"><?= $this->__('Delete') ?></a></td>
         </tr>
     </tbody>
+    <tfoot>
+        <tr>
+            <td colspan="4" class="a-center last" style="padding:8px;"><?= $this->getChildHtml('add_button') ?></td>
+        </tr>
+    </tfoot>
 </table>
 </div>
 <script>

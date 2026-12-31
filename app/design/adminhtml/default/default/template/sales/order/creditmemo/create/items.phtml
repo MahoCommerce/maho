@@ -38,17 +38,6 @@
                 <th class="last"><span class="nobr"><?= $this->helper('sales')->__('Row Total') ?></span></th>
             </tr>
         </thead>
-        <?php if ($this->canEditQty()): ?>
-        <tfoot>
-            <tr>
-                <td colspan="3">&nbsp;</td>
-                <td colspan="3" class="a-center">
-                    <?= $this->getUpdateButtonHtml() ?>
-                </td>
-                <td colspan="3" class="last">&nbsp;</td>
-            </tr>
-        </tfoot>
-        <?php endif ?>
         <?php $i = 0;
         foreach ($_items as $_item): ?>
             <?php if ($_item->getOrderItem()->getParentItem()) {
@@ -60,6 +49,17 @@
                 <?= $this->getItemExtraInfoHtml($_item->getOrderItem()) ?>
             </tbody>
         <?php endforeach ?>
+        <?php if ($this->canEditQty()): ?>
+        <tfoot>
+            <tr>
+                <td colspan="3">&nbsp;</td>
+                <td colspan="3" class="a-center">
+                    <?= $this->getUpdateButtonHtml() ?>
+                </td>
+                <td colspan="3" class="last">&nbsp;</td>
+            </tr>
+        </tfoot>
+        <?php endif ?>
     </table>
   </div>
 </div>

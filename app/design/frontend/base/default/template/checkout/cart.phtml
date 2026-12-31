@@ -72,6 +72,11 @@
                 </tr>
                 <?php endif ?>
             </thead>
+            <tbody>
+            <?php foreach ($this->getItems() as $_item): ?>
+                <?= $this->getItemHtml($_item) ?>
+            <?php endforeach ?>
+            </tbody>
             <tfoot>
                 <tr>
                     <td colspan="50" class="a-right cart-footer-actions">
@@ -83,11 +88,6 @@
                     </td>
                 </tr>
             </tfoot>
-            <tbody>
-            <?php foreach ($this->getItems() as $_item): ?>
-                <?= $this->getItemHtml($_item) ?>
-            <?php endforeach ?>
-            </tbody>
         </table>
     </form>
 

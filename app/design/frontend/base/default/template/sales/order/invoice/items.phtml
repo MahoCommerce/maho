@@ -29,9 +29,6 @@
             <th class="a-right" data-rwd-label="<?= $this->__('Subtotal') ?>"><?= $this->__('Subtotal') ?></th>
         </tr>
         </thead>
-        <tfoot>
-        <?= $this->getInvoiceTotalsHtml($_invoice) ?>
-        </tfoot>
         <?php $_items = $_invoice->getAllItems(); ?>
         <?php $_count = count($_items) ?>
         <?php foreach ($_items as $_item): ?>
@@ -42,6 +39,9 @@
             <?= $this->getItemHtml($_item) ?>
             </tbody>
         <?php endforeach ?>
+        <tfoot>
+        <?= $this->getInvoiceTotalsHtml($_invoice) ?>
+        </tfoot>
     </table>
     <?= $this->getInvoiceCommentsHtml($_invoice) ?>
 <?php endforeach ?>

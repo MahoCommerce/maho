@@ -22,13 +22,6 @@
                     <th><?= Mage::helper('customer')->__('Average Sale') ?></th>
                 </tr>
             </thead>
-            <tfoot>
-                <tr>
-                    <td colspan="3" class="label"><strong><big><?= Mage::helper('customer')->__('All Store Views') ?></big></strong></td>
-                    <td class="emph"><strong><big><?= $this->formatCurrency($this->getTotals()->getBaseLifetime()) ?></big></strong></td>
-                    <td class="emph"><strong><big><?= $this->formatCurrency($this->getTotals()->getAvgsale()) ?></big></strong></td>
-                </tr>
-            </tfoot>
             <?php if ($this->getRows()): ?>
             <tbody>
                 <?php $_i = 0; ?>
@@ -63,6 +56,13 @@
                 <tr class="no-display"><td colspan="5"></td></tr>
             </tbody>
             <?php endif ?>
+            <tfoot>
+                <tr>
+                    <td colspan="3" class="label"><strong><big><?= Mage::helper('customer')->__('All Store Views') ?></big></strong></td>
+                    <td class="emph"><strong><big><?= $this->formatCurrency($this->getTotals()->getBaseLifetime()) ?></big></strong></td>
+                    <td class="emph"><strong><big><?= $this->formatCurrency($this->getTotals()->getAvgsale()) ?></big></strong></td>
+                </tr>
+            </tfoot>
         </table>
     </div>
 </div>
