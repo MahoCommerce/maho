@@ -25,9 +25,6 @@
             <th class="a-right"><?= $this->__('Subtotal') ?></th>
         </tr>
     </thead>
-    <tfoot>
-        <?= $this->getChildHtml('order_totals') ?>
-    </tfoot>
         <?php $_items = $_order->getItemsCollection(); ?>
         <?php $_index = 0; ?>
             <?php $_count = $_items->count(); ?>
@@ -39,4 +36,7 @@
             <?= $this->getItemHtml($_item) ?>
         </tbody>
         <?php endforeach ?>
+    <tfoot>
+        <?= $this->getChildHtml('order_totals') ?>
+    </tfoot>
 </table>

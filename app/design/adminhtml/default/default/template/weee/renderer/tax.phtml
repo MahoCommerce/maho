@@ -58,14 +58,14 @@
                 </td>
             </tr>
         </thead>
+        <tbody id="<?= $_htmlId ?>_container">
+        </tbody>
         <tfoot>
             <tr>
                 <td <?php if (!$_multiWebsite): ?>style="display:none"<?php endif ?>></td>
                 <td colspan="3" class="a-right"><?= $this->getAddButtonHtml() ?></td>
             </tr>
         </tfoot>
-        <tbody id="<?= $_htmlId ?>_container">
-        </tbody>
     </table>
 
 <script>

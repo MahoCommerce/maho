@@ -21,11 +21,11 @@
     <table id="shopping-cart-totals-table">
         <col>
         <col width="1">
-        <tfoot>
-            <?= $this->renderTotals('footer') ?>
-        </tfoot>
         <tbody>
             <?= $this->renderTotals() ?>
         </tbody>
+        <tfoot>
+            <?= $this->renderTotals('footer') ?>
+        </tfoot>
     </table>
 <?php endif ?>

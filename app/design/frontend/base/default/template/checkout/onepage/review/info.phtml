@@ -39,12 +39,12 @@
                 </tr>
             <?php endif ?>
         </thead>
-        <?= $this->getChildHtml('totals') ?>
         <tbody>
         <?php foreach ($this->getItems() as $_item): ?>
             <?= $this->getItemHtml($_item) ?>
         <?php endforeach ?>
         </tbody>
+        <?= $this->getChildHtml('totals') ?>
     </table>
 </div>
 <?= $this->getChildHtml('items_after') ?>

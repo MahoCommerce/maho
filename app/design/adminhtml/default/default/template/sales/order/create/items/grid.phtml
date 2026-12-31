@@ -68,16 +68,6 @@
                     <th class="no-link last"><?= $this->helper('sales')->__('Action') ?></th>
                 </tr>
             </thead>
-            <tfoot>
-                <tr>
-                    <td class="a-left" colspan="2"><?= $this->helper('sales')->__('Total %d product(s)', count($_items)) ?></td>
-                    <td colspan="2" class="a-right"><?= $this->helper('sales')->__('Subtotal:') ?></td>
-                    <td class="price"><strong><?= $this->formatPrice($this->getSubtotal()) ?></strong></td>
-                    <td class="price"><strong><?= $this->formatPrice($this->getDiscountAmount()) ?></strong></td>
-                    <td class="price"><strong><?= $this->formatPrice($this->getSubtotalWithDiscount()) ?></strong></td>
-                    <td colspan="2">&nbsp;</td>
-                </tr>
-            </tfoot>
                 <?php $i = 0 ?>
                 <?php foreach ($_items as $_item):$i++ ?>
                 <tbody class="<?= ($i % 2) ? 'even' : 'odd' ?>">
@@ -406,6 +396,16 @@
                     <?= $this->getItemExtraInfo($_item)->toHtml() ?>
                 </tbody>
                 <?php endforeach ?>
+            <tfoot>
+                <tr>
+                    <td class="a-left" colspan="2"><?= $this->helper('sales')->__('Total %d product(s)', count($_items)) ?></td>
+                    <td colspan="2" class="a-right"><?= $this->helper('sales')->__('Subtotal:') ?></td>
+                    <td class="price"><strong><?= $this->formatPrice($this->getSubtotal()) ?></strong></td>
+                    <td class="price"><strong><?= $this->formatPrice($this->getDiscountAmount()) ?></strong></td>
+                    <td class="price"><strong><?= $this->formatPrice($this->getSubtotalWithDiscount()) ?></strong></td>
+                    <td colspan="2">&nbsp;</td>
+                </tr>
+            </tfoot>
         </table>
     </div>
     <table cellspacing="0" width="100%">

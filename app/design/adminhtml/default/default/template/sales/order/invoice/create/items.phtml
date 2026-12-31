@@ -32,15 +32,6 @@
                 <th class="last"><span class="nobr"><?= Mage::helper('sales')->__('Row Total') ?></span></th>
             </tr>
         </thead>
-        <?php if ($this->canEditQty()): ?>
-        <tfoot>
-            <tr>
-                <td colspan="2">&nbsp;</td>
-                <td colspan="3" class="a-center"><?= $this->getUpdateButtonHtml() ?></td>
-                <td colspan="3">&nbsp;</td>
-            </tr>
-        </tfoot>
-        <?php endif ?>
         <?php $_items = $this->getInvoice()->getAllItems() ?>
         <?php $_i = 0;
         foreach ($_items as $_item): ?>
@@ -53,6 +44,15 @@
             <?= $this->getItemExtraInfoHtml($_item->getOrderItem()) ?>
         </tbody>
         <?php endforeach ?>
+        <?php if ($this->canEditQty()): ?>
+        <tfoot>
+            <tr>
+                <td colspan="2">&nbsp;</td>
+                <td colspan="3" class="a-center"><?= $this->getUpdateButtonHtml() ?></td>
+                <td colspan="3">&nbsp;</td>
+            </tr>
+        </tfoot>
+        <?php endif ?>
     </table>
   </div>
 </div>
