@@ -1,7 +1,7 @@
 <?php
 
 /**
- * SPDX-FileCopyrightText: 2026 Maho <https://mahocommerce.com>
+ * SPDX-FileCopyrightText: 2026-2027 Maho <https://mahocommerce.com>
  * SPDX-License-Identifier: OSL-3.0
  * @package Tests
  */
@@ -376,14 +376,18 @@ describe('MCP tool dispatch', function (): void {
             $this->markTestSkipped('Needs at least two products to prove filtering narrows the result');
         }
 
-        // `sku` is read from $context['args'], not $context['filters'], so this also
-        // covers the tool arguments reaching both keys.
         $sku = json_decode($all['json']['result']['content'][0]['text'] ?? '[]', true)['member'][0]['sku'];
         $filtered = mcpTool('catalog_products_list', ['sku' => $sku], null, $session);
         $payload = json_decode($filtered['json']['result']['content'][0]['text'] ?? '[]', true);
 
         expect($payload['totalItems'] ?? null)->toBe(1);
         expect($payload['member'][0]['sku'] ?? null)->toBe($sku);
+
+        $token = adminToken();
+        $disabled = mcpTool('catalog_products_list', ['sku' => $sku, 'status' => 'disabled'], $token, mcpSession($token));
+        $payload = json_decode($disabled['json']['result']['content'][0]['text'] ?? '[]', true);
+        expect($payload)->toHaveKey('totalItems')
+            ->and(array_column($payload['member'] ?? [], 'sku'))->not->toContain($sku);
     });
 
     it('treats a bare date upper bound as the whole day', function (): void {

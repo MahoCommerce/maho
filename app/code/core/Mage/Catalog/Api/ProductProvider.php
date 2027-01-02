@@ -12,6 +12,7 @@ namespace Mage\Catalog\Api;
 
 use ApiPlatform\Metadata\Operation;
 use ApiPlatform\Metadata\CollectionOperationInterface;
+use ApiPlatform\Metadata\GraphQl\Operation as GraphQlOperation;
 use ApiPlatform\State\Pagination\TraversablePaginator;
 use Maho\ApiPlatform\Service\CustomAttributes;
 use Maho\ApiPlatform\Service\StoreContext;
@@ -254,24 +255,20 @@ final class ProductProvider extends \Maho\ApiPlatform\Provider
 
         if ($operation instanceof CollectionOperationInterface) {
             $backend = $this->backendProductsAccess();
-            $args = $context['args'] ?? [];
-            // A backend REST list applies both filters in applyBackendFilters()
-            $filters = $backend ? $args : array_merge($context['filters'] ?? [], $args);
+            $filters = array_merge($context['filters'] ?? [], $context['args'] ?? []);
             $sku = $this->stringFilter($filters, 'sku');
             $gtin = $this->stringFilter($filters, 'gtin');
-            if ($sku !== null) {
+            // In REST and MCP, a backend list applies both filters in applyBackendFilters()
+            $isLookup = !$backend || $operation instanceof GraphQlOperation;
+            if ($isLookup && $sku !== null) {
                 $dto = $this->getProductBySku($sku, !$backend);
                 if ($backend) {
                     $dto = $this->assertBackendProductAccess($dto);
                 }
                 return $this->singleItemPaginator($dto);
             }
-            if ($gtin !== null) {
-                $dto = $this->getProductByGtin($gtin, !$backend);
-                if ($backend) {
-                    $dto = $this->assertBackendProductAccess($dto);
-                }
-                return $this->singleItemPaginator($dto);
+            if ($isLookup && $gtin !== null) {
+                return $this->singleItemPaginator($this->getProductByGtin($gtin, !$backend));
             }
             return $this->getCollection($context);
         }
@@ -325,12 +322,17 @@ final class ProductProvider extends \Maho\ApiPlatform\Provider
         return $id === null ? null : $this->loadProductDto($id, $visibleOnly);
     }
 
-    public function getProductByGtin(string $gtin, bool $visibleOnly = true): ?Product
+    private function getProductByGtin(string $gtin, bool $visibleOnly): ?Product
     {
         $collection = \Mage::getResourceModel('catalog/product_collection')
-            ->addAttributeToFilter('gtin', $gtin);
+            ->addAttributeToFilter('gtin', $gtin)
+            ->setOrder('entity_id', 'ASC')
+            ->setPageSize(1);
         if ($visibleOnly) {
             self::service()->addVisibleFilter($collection, StoreContext::getStoreId());
+        } else {
+            // More than one product can have the GTIN, so look only in the websites of the token
+            $this->applyBackendFilters($collection, [], '', false);
         }
         $row = $collection->getFirstItem();
         if (!$row->getId()) {

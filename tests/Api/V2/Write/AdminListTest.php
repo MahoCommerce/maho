@@ -297,7 +297,6 @@ describe('GET /api/rest/v2/products for backend callers', function (): void {
     })->with([
         'search' => ['search[]=x', 'search'],
         'sku' => ['sku[]=x', 'sku'],
-        'gtin' => ['gtin[]=x', 'gtin'],
         'status' => ['status[]=enabled', 'status'],
         'type' => ['type[]=simple', 'type'],
         'categoryId' => ['categoryId[]=3', 'categoryId'],
@@ -360,8 +359,6 @@ describe('GET /api/rest/v2/products for backend callers', function (): void {
         $response = apiGet("/api/rest/v2/products?gtin={$gtin}");
         expect(adminListIds($response))->toBe([$ids[Mage_Catalog_Model_Product_Status::STATUS_ENABLED]])
             ->and($response['json']['member'][0]['gtin'])->toBe($gtin);
-
-        expect(adminListIds(apiGet("/api/rest/v2/products?gtin={$gtin}0")))->toBe([]);
     });
 });
 

@@ -55,7 +55,7 @@ final class CategoryProvider extends \Maho\ApiPlatform\Provider
             $urlKey = $this->stringFilter($filters, 'urlKey');
             // With scope=all, more than one root tree can have the URL key, so the list filters on it
             if ($urlKey !== null && ($filters['scope'] ?? null) !== 'all') {
-                return $this->singleItemPaginator($this->getCategoryByUrlKey($urlKey));
+                return $this->singleItemPaginator($this->getCategoryByUrlKey($filters));
             }
             return $this->getCollection($context);
         }
@@ -89,7 +89,10 @@ final class CategoryProvider extends \Maho\ApiPlatform\Provider
         return $this->mapToDto($mahoCategory, true, withStoreOverrides: true);
     }
 
-    private function getCategoryByUrlKey(string $urlKey): ?Category
+    /**
+     * @param array<string, mixed> $filters
+     */
+    private function getCategoryByUrlKey(array $filters): ?Category
     {
         // url_key is not unique across store trees. Constrain the lookup to the
         // current store's root tree so we resolve THIS store's category, rather
@@ -97,12 +100,8 @@ final class CategoryProvider extends \Maho\ApiPlatform\Provider
         // store) and then rejecting it — which returned null even when the
         // current store had a valid category with that key.
         $collection = \Mage::getModel('catalog/category')
-            ->getCollection()
-            ->addAttributeToFilter('url_key', $urlKey);
-        if (!$this->backendCategoriesAccess()) {
-            $collection->addAttributeToFilter('is_active', 1);
-        }
-
+            ->getCollection();
+        $this->applyFilters($collection, $filters);
         $this->filterToRootTree($collection);
 
         $category = $collection->setPageSize(1)->getFirstItem();
@@ -201,9 +200,6 @@ final class CategoryProvider extends \Maho\ApiPlatform\Provider
     private function getCollection(array $context): TraversablePaginator
     {
         $filters = $context['args'] ?? $context['filters'] ?? [];
-        $parentId = $filters['parentId'] ?? null;
-        $includeInMenu = $filters['includeInMenu'] ?? null;
-        $search = $filters['search'] ?? null;
         $allTrees = ($filters['scope'] ?? null) === 'all';
         if ($allTrees) {
             $this->assertScopeAllAccess();
@@ -211,43 +207,21 @@ final class CategoryProvider extends \Maho\ApiPlatform\Provider
 
         // If searching, don't filter by parent - search all categories
         // If no parent specified and not searching, get root category children
-        if ($parentId === null && !$search && !$allTrees) {
-            $parentId = StoreContext::getRootCategoryId();
+        if (!$allTrees && $this->intFilter($filters, 'parentId') === null && $this->stringFilter($filters, 'search') === null) {
+            $filters['parentId'] = StoreContext::getRootCategoryId();
         }
 
         $collection = \Mage::getModel('catalog/category')
             ->getCollection()
             ->addAttributeToSelect(self::LIST_ATTRIBUTES)
             ->setOrder('position', 'ASC');
-        if (!$this->backendCategoriesAccess()) {
-            $collection->addAttributeToFilter('is_active', 1);
-        }
-
-        // Filter by parent if specified (or defaulted)
-        if ($parentId !== null) {
-            $collection->addAttributeToFilter('parent_id', $parentId);
-        }
-
-        // Apply search filter on category name
-        if ($search) {
-            $escapedSearch = addcslashes($search, '%_');
-            $collection->addAttributeToFilter('name', ['like' => "%{$escapedSearch}%"]);
-        }
+        $this->applyFilters($collection, $filters);
 
         // Always constrain to the current store's root tree, or with scope=all to the trees
         // the caller may read. A client-supplied parentId would otherwise return another
         // store's active categories (including their rendered landing_page CMS blocks);
         // the search path needs it too since it applies no parent filter at all.
         $this->filterToRootTree($collection, $allTrees ? $this->readableRootIds() : null);
-
-        $urlKey = $this->stringFilter($filters, 'urlKey');
-        if ($urlKey !== null) {
-            $collection->addAttributeToFilter('url_key', $urlKey);
-        }
-
-        if ($includeInMenu !== null) {
-            $collection->addAttributeToFilter('include_in_menu', (int) $includeInMenu);
-        }
 
         ['page' => $page, 'pageSize' => $pageSize] = $this->extractPagination($context, 100, 500);
 
@@ -257,6 +231,39 @@ final class CategoryProvider extends \Maho\ApiPlatform\Provider
         $total = (int) $collection->getSize();
 
         return new TraversablePaginator(new \ArrayIterator($this->mapCollection($collection)), $page, $pageSize, $total);
+    }
+
+    /**
+     * Apply the filters of the client. A guest or a customer gets only active categories.
+     *
+     * @param array<string, mixed> $filters
+     */
+    private function applyFilters(\Mage_Catalog_Model_Resource_Category_Collection $collection, array $filters): void
+    {
+        if (!$this->backendCategoriesAccess()) {
+            $collection->addAttributeToFilter('is_active', 1);
+        }
+
+        $parentId = $this->intFilter($filters, 'parentId');
+        if ($parentId !== null) {
+            $collection->addAttributeToFilter('parent_id', $parentId);
+        }
+
+        $search = $this->stringFilter($filters, 'search');
+        if ($search !== null) {
+            $escapedSearch = addcslashes($search, '%_');
+            $collection->addAttributeToFilter('name', ['like' => "%{$escapedSearch}%"]);
+        }
+
+        $urlKey = $this->stringFilter($filters, 'urlKey');
+        if ($urlKey !== null) {
+            $collection->addAttributeToFilter('url_key', $urlKey);
+        }
+
+        $includeInMenu = $this->booleanFilter($filters, 'includeInMenu');
+        if ($includeInMenu !== null) {
+            $collection->addAttributeToFilter('include_in_menu', (int) $includeInMenu);
+        }
     }
 
     /**

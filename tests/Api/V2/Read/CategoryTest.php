@@ -32,12 +32,17 @@ describe('API v2 Categories', function (): void {
         });
 
         it('returns only the category with the URL key', function (): void {
-            $urlKey = getItems(apiGet('/api/rest/v2/categories'))[0]['urlKey'];
+            ['id' => $id, 'urlKey' => $urlKey] = getItems(apiGet('/api/rest/v2/categories'))[0];
 
             $response = apiGet('/api/rest/v2/categories?urlKey=' . rawurlencode($urlKey));
 
             expect($response['status'])->toBe(200);
             expect(array_column(getItems($response), 'urlKey'))->toBe([$urlKey]);
+
+            // The category is not its own child, so a lookup below it finds nothing
+            $other = apiGet("/api/rest/v2/categories?parentId={$id}&urlKey=" . rawurlencode($urlKey));
+            expect($other['status'])->toBe(200);
+            expect(getItems($other))->toBe([]);
         });
 
         it('allows getting single category without authentication', function (): void {

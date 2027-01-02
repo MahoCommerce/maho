@@ -40,7 +40,7 @@ API Platform derives every **custom** GraphQL field name as `lcfirst(operationNa
 Two consequences worth knowing:
 
 - **The signed-in customer is `currentCustomer`** (not `me`), a guest cart/order is `guestCart` / `guestOrder`, and a caller's own collections are `myAddresses` / `myReviews` / `myWishlistItems` / `myRevocationRequests`.
-- **Natural-key lookups are collection filter arguments, not separate `by<X>` queries.** Filter the collection to fetch by a key: `products(sku:)`, `products(gtin:)`, `categories(urlKey:)`, `attributes(entityType:, code:)`, `cmsPages(identifier:)`, `cmsBlocks(identifier:)` - each returns the 0-or-1 match.
+- **Natural-key lookups are collection filter arguments, not separate `by<X>` queries.** Filter the collection to fetch by a key: `products(sku:)`, `products(gtin:)`, `categories(urlKey:)`, `attributes(entityType:, code:)`, `cmsPages(identifier:)`, `cmsBlocks(identifier:)` - each returns the 0-or-1 match. With `scope: "all"`, `categories`, `cmsPages` and `cmsBlocks` return every match.
 
 ## Reference
 
