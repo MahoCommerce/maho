@@ -45,6 +45,10 @@ describe('API v2 Categories', function (): void {
             expect(getItems($other))->toBe([]);
         });
 
+        it('returns the categories of the menu for includeInMenu=true', function (): void {
+            expect(getItems(apiGet('/api/rest/v2/categories?includeInMenu=true')))->not->toBe([]);
+        });
+
         it('allows getting single category without authentication', function (): void {
             // Get the list first to find a valid ID
             $list = apiGet('/api/rest/v2/categories');

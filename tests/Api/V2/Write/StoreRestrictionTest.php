@@ -238,6 +238,28 @@ describe('Website-restricted backend product reads', function (): void {
         expect(restrictMembers($list))->toBe([]);
     });
 
+    it('finds no product of another website by GTIN in GraphQL', function (): void {
+        $gtin = (string) random_int(1000000000000, 9999999999999);
+        $product = Mage::getModel('catalog/product')
+            ->setStoreId(Mage_Catalog_Model_Abstract::DEFAULT_STORE_ID)
+            ->setSku("PEST-GTIN-SITE-{$gtin}")
+            ->setName('Pest GTIN of another website')
+            ->setPrice(10)
+            ->setStatus(Mage_Catalog_Model_Product_Status::STATUS_ENABLED)
+            ->setVisibility(Mage_Catalog_Model_Product_Visibility::VISIBILITY_BOTH)
+            ->setTypeId(Mage_Catalog_Model_Product_Type::TYPE_SIMPLE)
+            ->setAttributeSetId(4)
+            ->setTaxClassId(0)
+            ->setWebsiteIds([restrictWebsiteId()])
+            ->setData('gtin', $gtin)
+            ->save();
+        trackCreated('product', (int) $product->getId());
+        $query = "{ products(gtin: \"{$gtin}\") { edges { node { sku } } } }";
+
+        expect(gqlQuery($query, [], serviceToken(['products/read'], [1]))['json']['data']['products']['edges'] ?? null)->toBe([]);
+        expect(gqlQuery($query, [], serviceToken(['products/read']))['json']['data']['products']['edges'] ?? null)->toHaveCount(1);
+    });
+
 });
 
 describe('Store-restricted product sub-resource writes', function (): void {
