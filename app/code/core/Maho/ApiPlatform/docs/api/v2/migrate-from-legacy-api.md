@@ -233,7 +233,7 @@ The legacy `filter[n][attribute]` parameter takes any attribute and an operator.
 
 | Resource | v2 filters |
 |----------|------------|
-| Products | `search`, `sku` (part of the SKU), `categoryId`, `priceMin`, `priceMax`, `status`, `type`, `attributeFilters` (a JSON object of attribute codes and option IDs), `createdFrom`, `createdTo`, `updatedSince`, `sortBy`, `sortDir` |
+| Products | `search`, `sku` (part of the SKU), `barcode`, `categoryId`, `priceMin`, `priceMax`, `status`, `type`, `attributeFilters` (a JSON object of attribute codes and option IDs), `createdFrom`, `createdTo`, `updatedSince`, `sortBy`, `sortDir` |
 | Customers | `search`, `email`, `telephone`, `groupId`, `websiteId`, `createdFrom`, `createdTo` |
 | Orders | `status`, `state`, `email`, `emailLike`, `incrementId`, `search`, `customerId`, `storeId`, `createdFrom`, `createdTo`, `updatedSince` |
 | Blog posts | `search`, `categoryId`, `urlKey`, `scope=all` |

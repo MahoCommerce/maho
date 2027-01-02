@@ -1,7 +1,7 @@
 <?php
 
 /**
- * SPDX-FileCopyrightText: 2026 Maho <https://mahocommerce.com>
+ * SPDX-FileCopyrightText: 2026-2027 Maho <https://mahocommerce.com>
  * SPDX-License-Identifier: OSL-3.0
  * @package Mage_Catalog
  */
@@ -152,7 +152,7 @@ use Symfony\Component\Serializer\Attribute\Groups;
                 'pageSize' => ['type' => 'Int', 'description' => 'Items per page (max 100)'],
                 'page' => ['type' => 'Int', 'description' => 'Page number'],
                 'attributeFilters' => ['type' => 'String', 'description' => 'JSON-encoded object of attribute codes and values, such as {"manufacturer":"12","color":"49"}. A select or multiselect attribute takes option IDs, not labels: the product attributes list gives the options of each attribute with their IDs'],
-                'sku' => ['type' => 'String', 'description' => 'Exact SKU lookup (returns 0 or 1 product)'],
+                'sku' => ['type' => 'String', 'description' => 'Exact SKU lookup (returns 0 or 1 product). A REST list of an admin, or of an API token with product access, matches a part of the SKU'],
                 'barcode' => ['type' => 'String', 'description' => 'Exact barcode lookup (returns 0 or 1 product)'],
                 'status' => ['type' => 'String', 'description' => 'Admin and API tokens only: enabled or disabled'],
                 'type' => ['type' => 'String', 'description' => 'Admin and API tokens only: product type (simple, configurable, grouped, bundle, virtual, downloadable)'],

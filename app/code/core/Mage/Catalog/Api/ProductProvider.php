@@ -1,7 +1,7 @@
 <?php
 
 /**
- * SPDX-FileCopyrightText: 2026 Maho <https://mahocommerce.com>
+ * SPDX-FileCopyrightText: 2026-2027 Maho <https://mahocommerce.com>
  * SPDX-License-Identifier: OSL-3.0
  * @package Mage_Catalog
  */
@@ -255,9 +255,10 @@ final class ProductProvider extends \Maho\ApiPlatform\Provider
         if ($operation instanceof CollectionOperationInterface) {
             $backend = $this->backendProductsAccess();
             $args = $context['args'] ?? [];
-            $filters = array_merge($context['filters'] ?? [], $args);
-            // A backend REST list matches a part of the SKU, see applyBackendFilters()
-            $sku = $this->stringFilter($backend ? $args : $filters, 'sku');
+            // A backend REST list applies both filters in applyBackendFilters()
+            $filters = $backend ? $args : array_merge($context['filters'] ?? [], $args);
+            $sku = $this->stringFilter($filters, 'sku');
+            $barcode = $this->stringFilter($filters, 'barcode');
             if ($sku !== null) {
                 $dto = $this->getProductBySku($sku, !$backend);
                 if ($backend) {
@@ -265,7 +266,6 @@ final class ProductProvider extends \Maho\ApiPlatform\Provider
                 }
                 return $this->singleItemPaginator($dto);
             }
-            $barcode = $this->stringFilter($filters, 'barcode');
             if ($barcode !== null) {
                 $dto = $this->getProductByBarcode($barcode, !$backend);
                 if ($backend) {
@@ -325,12 +325,16 @@ final class ProductProvider extends \Maho\ApiPlatform\Provider
         return $id === null ? null : $this->loadProductDto($id, $visibleOnly);
     }
 
+    /** Maho creates no "barcode" attribute (its own is "gtin"), and a filter on a missing attribute throws. */
+    private function hasBarcodeAttribute(): bool
+    {
+        $attribute = \Mage::getSingleton('eav/config')->getAttribute(\Mage_Catalog_Model_Product::ENTITY, 'barcode');
+        return $attribute && $attribute->getId();
+    }
+
     public function getProductByBarcode(string $barcode, bool $visibleOnly = true): ?Product
     {
-        // The attribute ships with Maho but an older install may not have it yet, and
-        // filtering an unknown attribute throws rather than returning nothing.
-        $attribute = \Mage::getSingleton('eav/config')->getAttribute(\Mage_Catalog_Model_Product::ENTITY, 'barcode');
-        if (!$attribute || !$attribute->getId()) {
+        if (!$this->hasBarcodeAttribute()) {
             return null;
         }
 
@@ -774,7 +778,7 @@ final class ProductProvider extends \Maho\ApiPlatform\Provider
     }
 
     /**
-     * Apply the admin filters of a backend product list: search, sku, status, type,
+     * Apply the admin filters of a backend product list: search, sku, barcode, status, type,
      * category, and the website allowlist of the token.
      *
      * @param array<string, mixed> $filters
@@ -798,6 +802,13 @@ final class ProductProvider extends \Maho\ApiPlatform\Provider
         $sku = trim((string) $this->stringFilter($filters, 'sku'));
         if ($sku !== '') {
             $collection->addAttributeToFilter('sku', ['like' => \Mage::getResourceHelper('core')->addLikeEscape($sku, ['position' => 'any'])]);
+        }
+
+        $barcode = $this->stringFilter($filters, 'barcode');
+        if ($barcode !== null && $this->hasBarcodeAttribute()) {
+            $collection->addAttributeToFilter('barcode', $barcode);
+        } elseif ($barcode !== null) {
+            $collection->getSelect()->where('1 = 0');
         }
 
         $status = $this->stringFilter($filters, 'status');
