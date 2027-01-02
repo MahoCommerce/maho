@@ -132,8 +132,8 @@ use Symfony\Component\Serializer\Attribute\Groups;
             extraArgs: [
                 'parentId' => ['type' => 'Int', 'description' => 'Filter by parent category ID'],
                 'includeInMenu' => ['type' => 'Boolean', 'description' => 'Only include categories in menu'],
-                'urlKey' => ['type' => 'String', 'description' => 'Exact URL-key lookup (returns 0 or 1 category, or every match with scope=all)'],
-                'search' => ['type' => 'String', 'description' => 'Partial match on the category name or URL key'],
+                'urlKey' => ['type' => 'String', 'description' => 'Exact URL-key lookup (returns 0 or 1 category, the one with the lowest ID, or every match with scope=all)'],
+                'search' => ['type' => 'String', 'description' => 'Partial match on the category name'],
                 'scope' => ['type' => 'String', 'description' => 'Give "all" to list the categories of every root category tree, as the admin category tree does. It needs backend access. Without it, the list holds only the tree of the current store view'],
             ],
         ),

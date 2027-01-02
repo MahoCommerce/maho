@@ -104,7 +104,7 @@ final class CategoryProvider extends \Maho\ApiPlatform\Provider
         $this->applyFilters($collection, $filters);
         $this->filterToRootTree($collection);
 
-        $category = $collection->setPageSize(1)->getFirstItem();
+        $category = $collection->setOrder('entity_id', 'ASC')->setPageSize(1)->getFirstItem();
 
         if (!$category->getId()) {
             return null;
