@@ -254,16 +254,19 @@ final class ProductProvider extends \Maho\ApiPlatform\Provider
 
         if ($operation instanceof CollectionOperationInterface) {
             $backend = $this->backendProductsAccess();
-            $sku = $context['args']['sku'] ?? null;
-            if ($sku) {
+            $args = $context['args'] ?? [];
+            $filters = array_merge($context['filters'] ?? [], $args);
+            // A backend REST list matches a part of the SKU, see applyBackendFilters()
+            $sku = $this->stringFilter($backend ? $args : $filters, 'sku');
+            if ($sku !== null) {
                 $dto = $this->getProductBySku($sku, !$backend);
                 if ($backend) {
                     $dto = $this->assertBackendProductAccess($dto);
                 }
                 return $this->singleItemPaginator($dto);
             }
-            $barcode = $context['args']['barcode'] ?? null;
-            if ($barcode) {
+            $barcode = $this->stringFilter($filters, 'barcode');
+            if ($barcode !== null) {
                 $dto = $this->getProductByBarcode($barcode, !$backend);
                 if ($backend) {
                     $dto = $this->assertBackendProductAccess($dto);

@@ -314,7 +314,7 @@ describe('GET /api/rest/v2/products for backend callers', function (): void {
     it('keeps the public list to enabled, visible products', function (): void {
         $catalog = adminListCatalog();
 
-        $response = apiGet('/api/rest/v2/products?itemsPerPage=100&status=disabled&sku=' . urlencode($catalog['token']));
+        $response = apiGet('/api/rest/v2/products?itemsPerPage=100&status=disabled');
         expect($response['status'])->toBe(200);
         foreach ($response['json']['member'] as $product) {
             expect($product['status'])->toBe('enabled');
@@ -322,6 +322,12 @@ describe('GET /api/rest/v2/products for backend callers', function (): void {
 
         $response = apiGet("/api/rest/v2/products?categoryId={$catalog['category']}", customerToken());
         expect(adminListIds($response))->toBe([]);
+
+        foreach (['DISABLED', 'HIDDEN'] as $name) {
+            $response = apiGet('/api/rest/v2/products?sku=' . urlencode("PEST-ADMLIST-{$name}-{$catalog['token']}"));
+            expect($response['status'])->toBe(200)
+                ->and(adminListIds($response))->toBe([]);
+        }
     });
 });
 
