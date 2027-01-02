@@ -1,7 +1,7 @@
 <?php
 
 /**
- * SPDX-FileCopyrightText: 2026 Maho <https://mahocommerce.com>
+ * SPDX-FileCopyrightText: 2026-2027 Maho <https://mahocommerce.com>
  * SPDX-License-Identifier: OSL-3.0
  * @package Mage_Catalog
  */
@@ -51,8 +51,8 @@ final class CategoryProvider extends \Maho\ApiPlatform\Provider
 
 
         if ($operation instanceof CollectionOperationInterface) {
-            $urlKey = $context['args']['urlKey'] ?? null;
-            if ($urlKey) {
+            $urlKey = $this->stringFilter(array_merge($context['filters'] ?? [], $context['args'] ?? []), 'urlKey');
+            if ($urlKey !== null) {
                 return $this->singleItemPaginator($this->getCategoryByUrlKey($urlKey));
             }
             return $this->getCollection($context);

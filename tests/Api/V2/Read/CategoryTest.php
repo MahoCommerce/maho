@@ -1,7 +1,7 @@
 <?php
 
 /**
- * SPDX-FileCopyrightText: 2026 Maho <https://mahocommerce.com>
+ * SPDX-FileCopyrightText: 2026-2027 Maho <https://mahocommerce.com>
  * SPDX-License-Identifier: OSL-3.0
  * @package Tests
  */
@@ -29,6 +29,15 @@ describe('API v2 Categories', function (): void {
             // Should have collection format with 'member' or 'hydra:member'
             $hasMember = isset($response['json']['member']) || isset($response['json']['hydra:member']);
             expect($hasMember)->toBeTrue('Response should have "member" or "hydra:member" key');
+        });
+
+        it('returns only the category with the URL key', function (): void {
+            $urlKey = getItems(apiGet('/api/rest/v2/categories'))[0]['urlKey'];
+
+            $response = apiGet('/api/rest/v2/categories?urlKey=' . rawurlencode($urlKey));
+
+            expect($response['status'])->toBe(200);
+            expect(array_column(getItems($response), 'urlKey'))->toBe([$urlKey]);
         });
 
         it('allows getting single category without authentication', function (): void {
