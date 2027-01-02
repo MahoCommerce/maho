@@ -1,14 +1,16 @@
 <?php
 
 /**
- * SPDX-FileCopyrightText: 2026 Maho <https://mahocommerce.com>
+ * SPDX-FileCopyrightText: 2026-2027 Maho <https://mahocommerce.com>
  * SPDX-License-Identifier: OSL-3.0
  */
 
 declare(strict_types=1);
 
+use ApiPlatform\Metadata\NotExposed;
 use ApiPlatform\Metadata\Property\Factory\PropertyMetadataFactoryInterface;
 use ApiPlatform\Metadata\Property\Factory\PropertyNameCollectionFactoryInterface;
+use ApiPlatform\Metadata\Resource\Factory\ResourceMetadataCollectionFactoryInterface;
 use ApiPlatform\Metadata\Resource\Factory\ResourceNameCollectionFactoryInterface;
 use Maho\ApiPlatform\Kernel;
 use Maho\ApiPlatform\Security\ApiUser;
@@ -51,6 +53,7 @@ final class PropertyAuthzKernel extends Kernel
         'api_platform.serializer',
         'api_platform.security.resource_access_checker',
         'security.token_storage',
+        ResourceMetadataCollectionFactoryInterface::class,
         ResourceNameCollectionFactoryInterface::class,
         PropertyNameCollectionFactoryInterface::class,
         PropertyMetadataFactoryInterface::class,
@@ -405,6 +408,7 @@ function propertyAuthzResourceProperties(): array
 
     $container = propertyAuthzContainer();
     $nameFactory = $container->get(ResourceNameCollectionFactoryInterface::class);
+    $metadataFactory = $container->get(ResourceMetadataCollectionFactoryInterface::class);
     $propertyNames = $container->get(PropertyNameCollectionFactoryInterface::class);
     $propertyMetadata = $container->get(PropertyMetadataFactoryInterface::class);
 
@@ -413,6 +417,16 @@ function propertyAuthzResourceProperties(): array
         // API Platform's own Error/ConstraintViolation resources model response
         // shapes, not Maho data.
         if (str_starts_with($resourceClass, 'ApiPlatform\\')) {
+            continue;
+        }
+
+        // API Platform makes a resource of each `input:` class, with only a route that answers 404.
+        // No response holds such a class, so a caller cannot read its fields.
+        $operations = [];
+        foreach ($metadataFactory->create($resourceClass) as $metadata) {
+            array_push($operations, ...array_values(iterator_to_array($metadata->getOperations() ?? [])), ...array_values($metadata->getGraphQlOperations() ?? []));
+        }
+        if ($operations !== [] && array_all($operations, static fn(object $operation): bool => $operation instanceof NotExposed)) {
             continue;
         }
 
