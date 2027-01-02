@@ -10,7 +10,8 @@ declare(strict_types=1);
 $config = new PhpCsFixer\Config();
 return $config
     ->setRiskyAllowed(true)
-    ->setParallelConfig(new PhpCsFixer\Runner\Parallel\ParallelConfig())
+    ->setParallelConfig(PhpCsFixer\Runner\Parallel\ParallelConfigFactory::detect())
+    ->setUnsupportedPhpVersionAllowed(true)
     ->setRules([
         // see https://cs.symfony.com/doc/ruleSets/PER-CS3x0.html
         '@PER-CS3x0' => true,
