@@ -3,7 +3,7 @@
 /**
  * Gives a GraphQL enum type to every string property that names an EnumSource.
  *
- * SPDX-FileCopyrightText: 2026 Maho <https://mahocommerce.com>
+ * SPDX-FileCopyrightText: 2026-2027 Maho <https://mahocommerce.com>
  * SPDX-License-Identifier: OSL-3.0
  * @package Maho_ApiPlatform
  */
@@ -45,6 +45,7 @@ final class EnumSourceTypeConverter implements TypeConverterInterface
         private readonly ResourceMetadataCollectionFactoryInterface $resourceMetadataCollectionFactory,
     ) {}
 
+    // @phpstan-ignore missingType.generics (API Platform declares the raw Type, and PHPStan refuses Type<mixed> in this override)
     #[\Override]
     public function convertPhpType(Type $type, bool $input, Operation $rootOperation, string $resourceClass, string $rootResource, ?string $property, int $depth): GraphQLType|string|null
     {

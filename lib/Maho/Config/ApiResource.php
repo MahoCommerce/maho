@@ -1,7 +1,7 @@
 <?php
 
 /**
- * SPDX-FileCopyrightText: 2026 Maho <https://mahocommerce.com>
+ * SPDX-FileCopyrightText: 2026-2027 Maho <https://mahocommerce.com>
  * SPDX-License-Identifier: OSL-3.0
  */
 
@@ -221,6 +221,7 @@ class ApiResource extends BaseApiResource
         array $extraProperties = [],
         ?bool $map = null,
         ?array $mcp = null,
+        ?string $canonicalUriTemplate = null,
     ) {
         // Forward every locally-defined parameter except the maho-specific ones
         // to the parent constructor. get_defined_vars() keeps the parent forward

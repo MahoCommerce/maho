@@ -1,12 +1,13 @@
 <?php
 
 /**
- * SPDX-FileCopyrightText: 2026 Maho <https://mahocommerce.com>
+ * SPDX-FileCopyrightText: 2026-2027 Maho <https://mahocommerce.com>
  * SPDX-License-Identifier: OSL-3.0
  */
 
 declare(strict_types=1);
 
+use ApiPlatform\Metadata\NotExposed;
 use ApiPlatform\Metadata\Resource\Factory\ResourceMetadataCollectionFactoryInterface;
 use ApiPlatform\Metadata\Resource\Factory\ResourceNameCollectionFactoryInterface;
 use Maho\ApiPlatform\Kernel;
@@ -129,6 +130,10 @@ function authzOperations(): array
             $shortName = $metadata->getShortName() ?? $resourceClass;
 
             foreach ($metadata->getOperations() ?? [] as $name => $operation) {
+                // API Platform gives each `input:` class a route that always answers 404, so there is nothing to protect
+                if ($operation instanceof NotExposed && $operation->getController() === 'api_platform.action.not_exposed') {
+                    continue;
+                }
                 $rows[] = [
                     'label' => "REST {$shortName}::{$name}",
                     'security' => $operation->getSecurity(),

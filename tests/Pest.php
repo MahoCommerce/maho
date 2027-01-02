@@ -1,7 +1,7 @@
 <?php
 
 /**
- * SPDX-FileCopyrightText: 2025-2026 Maho <https://mahocommerce.com>
+ * SPDX-FileCopyrightText: 2025-2027 Maho <https://mahocommerce.com>
  * SPDX-License-Identifier: OSL-3.0
  */
 
@@ -128,6 +128,11 @@ function mcpCall(array $payload, ?string $token = null, ?string $sessionId = nul
 function mcpTool(string $name, array $arguments, ?string $token, ?string $sessionId, array $extraHeaders = []): array
 {
     return ApiV2Helper::mcpTool($name, $arguments, $token, $sessionId, $extraHeaders);
+}
+
+function mcpRefusal(array $response): ?string
+{
+    return ApiV2Helper::mcpRefusal($response);
 }
 
 function mcpTools(?string $token, ?string $sessionId): array
