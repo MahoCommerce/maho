@@ -404,7 +404,9 @@ final class ProductProvider extends \Maho\ApiPlatform\Provider
             ->setPageSize($pageSize)
             ->setCurPage($page);
         if ($backend) {
-            $collection->addAttributeToFilter('status', \Mage_Catalog_Model_Product_Status::STATUS_ENABLED);
+            if ($this->stringFilter($filters, 'status') === null) {
+                $collection->addAttributeToFilter('status', \Mage_Catalog_Model_Product_Status::STATUS_ENABLED);
+            }
             $this->applyBackendFilters($collection, $filters, $this->stringFilter($filters, 'search') ?? '', false);
         } else {
             self::service()->addVisibleFilter($collection, StoreContext::getStoreId());

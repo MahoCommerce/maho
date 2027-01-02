@@ -263,6 +263,9 @@ describe('GET /api/rest/v2/products for backend callers', function (): void {
         expect(adminListIds($disabled))->toBe([$catalog['disabled']]);
         expect($disabled['json']['member'][0]['status'])->toBe('disabled');
 
+        $urlKey = $disabled['json']['member'][0]['urlKey'];
+        expect(adminListIds(apiGet("/api/rest/v2/products?urlKey={$urlKey}&status=disabled", adminToken())))->toBe([$catalog['disabled']]);
+
         expect(adminListIds(apiGet("/api/rest/v2/products?sku={$sku}&status=enabled", adminToken())))->toBe([$catalog['hidden']]);
         expect(adminListIds(apiGet("/api/rest/v2/products?sku={$sku}&type=virtual", adminToken())))->toBe([$catalog['hidden']]);
         expect(apiGet('/api/rest/v2/products?status=archived', adminToken())['status'])->toBe(400);
