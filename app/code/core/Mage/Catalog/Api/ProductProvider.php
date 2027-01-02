@@ -338,10 +338,12 @@ final class ProductProvider extends \Maho\ApiPlatform\Provider
             return null;
         }
 
-        $row = \Mage::getModel('catalog/product')
-            ->getCollection()
-            ->addAttributeToFilter('barcode', $barcode)
-            ->getFirstItem();
+        $collection = \Mage::getResourceModel('catalog/product_collection')
+            ->addAttributeToFilter('barcode', $barcode);
+        if ($visibleOnly) {
+            self::service()->addVisibleFilter($collection, StoreContext::getStoreId());
+        }
+        $row = $collection->getFirstItem();
         if (!$row->getId()) {
             return null;
         }
