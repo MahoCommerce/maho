@@ -118,7 +118,7 @@ $preDeliveryDate = $this->getPreconfiguredValue('giftcard_delivery_date');
             <input
                 type="number"
                 id="giftcard_custom_amount"
-                class="<?php if ($preIsCustom): ?>required-entry <?php endif ?>validate-digits validate-greater-than-zero"
+                class="input-text <?php if ($preIsCustom): ?>required-entry <?php endif ?>validate-digits validate-greater-than-zero"
                 step="1"
                 placeholder="<?= Mage::app()->getStore()->getCurrentCurrency()->getCurrencySymbol() ?>"
                 <?php if ($this->getMinAmount()): ?>min="<?= (int) $this->getMinAmount() ?>"<?php endif ?>
@@ -139,7 +139,7 @@ $preDeliveryDate = $this->getPreconfiguredValue('giftcard_delivery_date');
                 type="number"
                 name="giftcard_amount"
                 id="giftcard_amount"
-                class="required-entry validate-digits validate-greater-than-zero"
+                class="input-text required-entry validate-digits validate-greater-than-zero"
                 required
                 step="1"
                 placeholder="<?= Mage::app()->getStore()->getCurrentCurrency()->getCurrencySymbol() ?>"
@@ -154,11 +154,11 @@ $preDeliveryDate = $this->getPreconfiguredValue('giftcard_delivery_date');
     <div class="fields-row">
         <div class="field">
             <label for="giftcard_sender_name" class="required"><?= $this->__('Your Name') ?></label>
-            <input type="text" name="giftcard_sender_name" id="giftcard_sender_name" class="required-entry" maxlength="255" required value="<?= $preSenderName !== null ? $this->escapeHtml($preSenderName) : '' ?>">
+            <input type="text" name="giftcard_sender_name" id="giftcard_sender_name" class="input-text required-entry" maxlength="255" required value="<?= $preSenderName !== null ? $this->escapeHtml($preSenderName) : '' ?>">
         </div>
         <div class="field">
             <label for="giftcard_sender_email" class="required"><?= $this->__('Your Email') ?></label>
-            <input type="email" name="giftcard_sender_email" id="giftcard_sender_email" class="required-entry validate-email" maxlength="255" required autocomplete="email" value="<?= $preSenderEmail !== null ? $this->escapeHtml($preSenderEmail) : '' ?>">
+            <input type="email" name="giftcard_sender_email" id="giftcard_sender_email" class="input-text required-entry validate-email" maxlength="255" required autocomplete="email" value="<?= $preSenderEmail !== null ? $this->escapeHtml($preSenderEmail) : '' ?>">
         </div>
     </div>
 
@@ -166,11 +166,11 @@ $preDeliveryDate = $this->getPreconfiguredValue('giftcard_delivery_date');
     <div class="fields-row">
         <div class="field">
             <label for="giftcard_recipient_name" class="required"><?= $this->__('Recipient Name') ?></label>
-            <input type="text" name="giftcard_recipient_name" id="giftcard_recipient_name" class="required-entry" maxlength="255" required value="<?= $preRecipientName !== null ? $this->escapeHtml($preRecipientName) : '' ?>">
+            <input type="text" name="giftcard_recipient_name" id="giftcard_recipient_name" class="input-text required-entry" maxlength="255" required value="<?= $preRecipientName !== null ? $this->escapeHtml($preRecipientName) : '' ?>">
         </div>
         <div class="field">
             <label for="giftcard_recipient_email" class="required"><?= $this->__('Recipient Email') ?></label>
-            <input type="email" name="giftcard_recipient_email" id="giftcard_recipient_email" class="required-entry validate-email" maxlength="255" required autocomplete="off" value="<?= $preRecipientEmail !== null ? $this->escapeHtml($preRecipientEmail) : '' ?>">
+            <input type="email" name="giftcard_recipient_email" id="giftcard_recipient_email" class="input-text required-entry validate-email" maxlength="255" required autocomplete="off" value="<?= $preRecipientEmail !== null ? $this->escapeHtml($preRecipientEmail) : '' ?>">
         </div>
     </div>
 
@@ -183,14 +183,14 @@ $preDeliveryDate = $this->getPreconfiguredValue('giftcard_delivery_date');
         </div>
         <div class="field">
             <label for="giftcard_delivery_date"><?= $this->__('Schedule Delivery') ?></label>
-            <input type="date" name="giftcard_delivery_date" id="giftcard_delivery_date" min="<?= date('Y-m-d') ?>" value="<?= $preDeliveryDate !== null ? $this->escapeHtml($preDeliveryDate) : '' ?>">
+            <input type="date" name="giftcard_delivery_date" id="giftcard_delivery_date" class="input-text" min="<?= date('Y-m-d') ?>" value="<?= $preDeliveryDate !== null ? $this->escapeHtml($preDeliveryDate) : '' ?>">
             <p class="note"><?= $this->__('Leave blank for immediate delivery') ?></p>
         </div>
     </div>
     <?php else: ?>
     <div class="field">
         <label for="giftcard_delivery_date"><?= $this->__('Schedule Delivery') ?> <span class="hint">(<?= $this->__('Optional') ?>)</span></label>
-        <input type="date" name="giftcard_delivery_date" id="giftcard_delivery_date" min="<?= date('Y-m-d') ?>" value="<?= $preDeliveryDate !== null ? $this->escapeHtml($preDeliveryDate) : '' ?>">
+        <input type="date" name="giftcard_delivery_date" id="giftcard_delivery_date" class="input-text" min="<?= date('Y-m-d') ?>" value="<?= $preDeliveryDate !== null ? $this->escapeHtml($preDeliveryDate) : '' ?>">
         <p class="note"><?= $this->__('Leave blank for immediate delivery') ?></p>
     </div>
     <?php endif ?>
