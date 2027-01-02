@@ -3,7 +3,7 @@
 /**
  * Snapshot of every readable API field carrying no property-level security gate.
  *
- * SPDX-FileCopyrightText: 2026 Maho <https://mahocommerce.com>
+ * SPDX-FileCopyrightText: 2026-2027 Maho <https://mahocommerce.com>
  * SPDX-License-Identifier: OSL-3.0
  */
 
@@ -289,7 +289,7 @@ return [
         'storeId', 'type',
     ],
     'Product' => [
-        'additionalAttributes', 'attributeSetId', 'averageRating', 'barcode', 'bundleOptions',
+        'additionalAttributes', 'attributeSetId', 'averageRating', 'bundleOptions',
         'categoryIds', 'configurableOptions', 'countryOfManufacture', 'createdAt', 'crosssellProducts',
         'currency', 'customOptions', 'description', 'discountPercent', 'downloadableLinks', 'extensions', 'finalPrice',
         'giftMessageAvailable', 'giftcardAmountCurrency', 'giftcardAmounts', 'giftcardIsMessageAllowed',

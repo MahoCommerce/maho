@@ -340,7 +340,7 @@ describe('GET /api/rest/v2/products - Price Filtering', function (): void {
 
 });
 
-describe('GET /api/rest/v2/products - SKU and barcode lookup', function (): void {
+describe('GET /api/rest/v2/products - SKU lookup', function (): void {
 
     it('returns only the product with the SKU to a guest', function (): void {
         $sku = getItems(apiGet('/api/rest/v2/products?pageSize=1'))[0]['sku'];
@@ -350,13 +350,5 @@ describe('GET /api/rest/v2/products - SKU and barcode lookup', function (): void
         expect($response['status'])->toBe(200)
             ->and($response['json']['totalItems'])->toBe(1)
             ->and(array_column(getItems($response), 'sku'))->toBe([$sku]);
-    });
-
-    it('returns an empty list to a guest when no product has the barcode', function (): void {
-        $response = apiGet('/api/rest/v2/products?barcode=pest-no-such-product');
-
-        expect($response['status'])->toBe(200)
-            ->and($response['json']['totalItems'])->toBe(0)
-            ->and(getItems($response))->toBe([]);
     });
 });

@@ -41,7 +41,7 @@ final class ProductProvider extends \Maho\ApiPlatform\Provider
      * hasBackendAccess('products') gates the backend-only product data (cost,
      * the raw user-defined attribute map, the inventory policy columns, the
      * custom design/layout overrides) and loading disabled or other-website
-     * products by id/sku/barcode. Admin tokens are governed by the admin ACL;
+     * products by id/sku/gtin. Admin tokens are governed by the admin ACL;
      * an API-user token must actually hold a products grant (write counts so
      * an integration can read back what it writes), not merely be a service
      * account.
@@ -258,7 +258,7 @@ final class ProductProvider extends \Maho\ApiPlatform\Provider
             // A backend REST list applies both filters in applyBackendFilters()
             $filters = $backend ? $args : array_merge($context['filters'] ?? [], $args);
             $sku = $this->stringFilter($filters, 'sku');
-            $barcode = $this->stringFilter($filters, 'barcode');
+            $gtin = $this->stringFilter($filters, 'gtin');
             if ($sku !== null) {
                 $dto = $this->getProductBySku($sku, !$backend);
                 if ($backend) {
@@ -266,8 +266,8 @@ final class ProductProvider extends \Maho\ApiPlatform\Provider
                 }
                 return $this->singleItemPaginator($dto);
             }
-            if ($barcode !== null) {
-                $dto = $this->getProductByBarcode($barcode, !$backend);
+            if ($gtin !== null) {
+                $dto = $this->getProductByGtin($gtin, !$backend);
                 if ($backend) {
                     $dto = $this->assertBackendProductAccess($dto);
                 }
@@ -325,21 +325,10 @@ final class ProductProvider extends \Maho\ApiPlatform\Provider
         return $id === null ? null : $this->loadProductDto($id, $visibleOnly);
     }
 
-    /** Maho creates no "barcode" attribute (its own is "gtin"), and a filter on a missing attribute throws. */
-    private function hasBarcodeAttribute(): bool
+    public function getProductByGtin(string $gtin, bool $visibleOnly = true): ?Product
     {
-        $attribute = \Mage::getSingleton('eav/config')->getAttribute(\Mage_Catalog_Model_Product::ENTITY, 'barcode');
-        return $attribute && $attribute->getId();
-    }
-
-    public function getProductByBarcode(string $barcode, bool $visibleOnly = true): ?Product
-    {
-        if (!$this->hasBarcodeAttribute()) {
-            return null;
-        }
-
         $collection = \Mage::getResourceModel('catalog/product_collection')
-            ->addAttributeToFilter('barcode', $barcode);
+            ->addAttributeToFilter('gtin', $gtin);
         if ($visibleOnly) {
             self::service()->addVisibleFilter($collection, StoreContext::getStoreId());
         }
@@ -355,7 +344,7 @@ final class ProductProvider extends \Maho\ApiPlatform\Provider
     /**
      * Full-load a product scoped to the current store and return its detail DTO.
      *
-     * Single-item public reads (by id, sku, barcode) pass $visibleOnly = true, so
+     * Single-item public reads (by id, sku, gtin) pass $visibleOnly = true, so
      * they reach only a product that the storefront of the store shows. The admin
      * GraphQL endpoint passes false, as admins must be able to load disabled products too.
      */
@@ -782,7 +771,7 @@ final class ProductProvider extends \Maho\ApiPlatform\Provider
     }
 
     /**
-     * Apply the admin filters of a backend product list: search, sku, barcode, status, type,
+     * Apply the admin filters of a backend product list: search, sku, gtin, status, type,
      * category, and the website allowlist of the token.
      *
      * @param array<string, mixed> $filters
@@ -808,11 +797,9 @@ final class ProductProvider extends \Maho\ApiPlatform\Provider
             $collection->addAttributeToFilter('sku', ['like' => \Mage::getResourceHelper('core')->addLikeEscape($sku, ['position' => 'any'])]);
         }
 
-        $barcode = $this->stringFilter($filters, 'barcode');
-        if ($barcode !== null && $this->hasBarcodeAttribute()) {
-            $collection->addAttributeToFilter('barcode', $barcode);
-        } elseif ($barcode !== null) {
-            $collection->getSelect()->where('1 = 0');
+        $gtin = $this->stringFilter($filters, 'gtin');
+        if ($gtin !== null) {
+            $collection->addAttributeToFilter('gtin', $gtin);
         }
 
         $status = $this->stringFilter($filters, 'status');
@@ -867,7 +854,7 @@ final class ProductProvider extends \Maho\ApiPlatform\Provider
      * and optionally detail-only sub-resources.
      *
      * Called after Product::fromModel() which handles basic field mapping and
-     * computed fields (status/visibility enums, prices, image URLs, barcode).
+     * computed fields (status/visibility enums, prices, image URLs).
      *
      * Builds the unfiltered DTO, backend fields included: this is what the
      * response cache stores. Serialization drops them per request, so the cached
@@ -1013,8 +1000,8 @@ final class ProductProvider extends \Maho\ApiPlatform\Provider
                     'inStock' => $si ? (bool) $si->getIsInStock() : false,
                     'attributes' => $attrs,
                 ];
-                if ($child->getData('barcode')) {
-                    $variant['barcode'] = (string) $child->getData('barcode');
+                if ($child->getData('gtin')) {
+                    $variant['gtin'] = (string) $child->getData('gtin');
                 }
                 if ($child->getImage() && $child->getImage() !== 'no_selection') {
                     $variant['imageUrl'] = $mediaConfig->getMediaUrl($child->getImage());

@@ -42,7 +42,7 @@ use Symfony\Component\Serializer\Attribute\Groups;
  * One child product of a configurable product.
  * - stockQty: the quantity in stock, null when the store hides it from this client
  * - attributes: the option ID of the child for each configurable attribute, by attribute code
- * @phpstan-type VariantRow array{id: int, sku: string, price: float, finalPrice: float, referencePrice: float|null, stockQty: float|null, inStock: bool, attributes: array<string, int>, barcode?: string, imageUrl?: string}
+ * @phpstan-type VariantRow array{id: int, sku: string, price: float, finalPrice: float, referencePrice: float|null, stockQty: float|null, inStock: bool, attributes: array<string, int>, gtin?: string, imageUrl?: string}
  * One value of a custom option of the select group.
  * - priceType: fixed or percent
  * @phpstan-type CustomOptionValueRow array{id: int, title: string|null, price: float, priceType: string|null, sortOrder: int}
@@ -153,7 +153,7 @@ use Symfony\Component\Serializer\Attribute\Groups;
                 'page' => ['type' => 'Int', 'description' => 'Page number'],
                 'attributeFilters' => ['type' => 'String', 'description' => 'JSON-encoded object of attribute codes and values, such as {"manufacturer":"12","color":"49"}. A select or multiselect attribute takes option IDs, not labels: the product attributes list gives the options of each attribute with their IDs'],
                 'sku' => ['type' => 'String', 'description' => 'Exact SKU lookup (returns 0 or 1 product). A REST list of an admin, or of an API token with product access, matches a part of the SKU'],
-                'barcode' => ['type' => 'String', 'description' => 'Exact barcode lookup (returns 0 or 1 product)'],
+                'gtin' => ['type' => 'String', 'description' => 'Exact GTIN lookup (UPC, EAN or ISBN barcode; returns 0 or 1 product). A REST list of an admin, or of an API token with product access, returns every match'],
                 'status' => ['type' => 'String', 'description' => 'Admin and API tokens only: enabled or disabled'],
                 'type' => ['type' => 'String', 'description' => 'Admin and API tokens only: product type (simple, configurable, grouped, bundle, virtual, downloadable)'],
             ],
@@ -320,10 +320,6 @@ class Product extends CrudResource
     #[Groups(['product:read'])]
     #[ApiProperty(description: 'Product weight')]
     public ?float $weight = null;
-
-    #[Groups(['product:read'])]
-    #[ApiProperty(description: 'Product barcode (EAN/UPC)')]
-    public ?string $barcode = null;
 
     #[Groups(['product:read'])]
     #[ApiProperty(description: 'Global Trade Item Number (UPC/EAN/ISBN); ignored when the attribute is not installed')]
@@ -651,8 +647,6 @@ class Product extends CrudResource
             $dto->referencePrice = $dto->price;
             $dto->discountPercent = (int) round(($dto->price - $dto->finalPrice) / $dto->price * 100);
         }
-
-        $dto->barcode = $model->getData('barcode') ?: null;
 
         static $mediaConfig = null;
         $mediaConfig ??= \Mage::getModel('catalog/product_media_config');

@@ -263,7 +263,7 @@ Filters work the same way, and a list tool advertises the ones its resource decl
 
 | Tool | Filters |
 |---|---|
-| `catalog_products_list` | `search`, `sku`, `barcode`, `categoryId`, `priceMin`, `priceMax`, `sortBy`, `sortDir`, `attributeFilters`, `createdFrom`, `createdTo`, `updatedSince` |
+| `catalog_products_list` | `search`, `sku`, `gtin`, `categoryId`, `priceMin`, `priceMax`, `sortBy`, `sortDir`, `attributeFilters`, `createdFrom`, `createdTo`, `updatedSince` |
 | `sales_orders_list` | `status`, `state`, `storeId`, `customerId`, `email`, `emailLike`, `incrementId`, `createdFrom`, `createdTo`, `updatedSince` |
 | `customers_customers_list` | `search`, `email`, `telephone` |
 | `content_cms_pages_list`, `content_cms_blocks_list` | `identifier`, `search`, `createdFrom`, `createdTo`, `updatedSince` |

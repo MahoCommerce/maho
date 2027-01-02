@@ -297,6 +297,7 @@ describe('GET /api/rest/v2/products for backend callers', function (): void {
     })->with([
         'search' => ['search[]=x', 'search'],
         'sku' => ['sku[]=x', 'sku'],
+        'gtin' => ['gtin[]=x', 'gtin'],
         'status' => ['status[]=enabled', 'status'],
         'type' => ['type[]=simple', 'type'],
         'categoryId' => ['categoryId[]=3', 'categoryId'],
@@ -328,6 +329,39 @@ describe('GET /api/rest/v2/products for backend callers', function (): void {
             expect($response['status'])->toBe(200)
                 ->and(adminListIds($response))->toBe([]);
         }
+    });
+
+    it('finds products by GTIN: all of them for an admin, only the visible one for a guest', function (): void {
+        ApiV2Helper::ensureMahoBootstrapped();
+        $gtin = (string) random_int(1000000000000, 9999999999999);
+        $ids = [];
+        foreach ([Mage_Catalog_Model_Product_Status::STATUS_DISABLED, Mage_Catalog_Model_Product_Status::STATUS_ENABLED] as $status) {
+            $product = Mage::getModel('catalog/product')
+                ->setStoreId(Mage_Catalog_Model_Abstract::DEFAULT_STORE_ID)
+                ->setSku("PEST-GTIN-{$status}-{$gtin}")
+                ->setName("Pest GTIN {$status}")
+                ->setPrice(10)
+                ->setStatus($status)
+                ->setVisibility(Mage_Catalog_Model_Product_Visibility::VISIBILITY_BOTH)
+                ->setTypeId(Mage_Catalog_Model_Product_Type::TYPE_SIMPLE)
+                ->setAttributeSetId(4)
+                ->setTaxClassId(0)
+                ->setWebsiteIds([1])
+                ->setStockData(['use_config_manage_stock' => 1, 'qty' => 5, 'is_in_stock' => 1])
+                ->setData('gtin', $gtin)
+                ->save();
+            trackCreated('product', (int) $product->getId());
+            $ids[$status] = (int) $product->getId();
+        }
+        Mage::app()->cleanCache();
+
+        expect(adminListIds(apiGet("/api/rest/v2/products?gtin={$gtin}", adminToken())))->toEqualCanonicalizing(array_values($ids));
+
+        $response = apiGet("/api/rest/v2/products?gtin={$gtin}");
+        expect(adminListIds($response))->toBe([$ids[Mage_Catalog_Model_Product_Status::STATUS_ENABLED]])
+            ->and($response['json']['member'][0]['gtin'])->toBe($gtin);
+
+        expect(adminListIds(apiGet("/api/rest/v2/products?gtin={$gtin}0")))->toBe([]);
     });
 });
 
