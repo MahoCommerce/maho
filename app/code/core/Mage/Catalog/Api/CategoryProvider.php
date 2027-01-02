@@ -51,8 +51,10 @@ final class CategoryProvider extends \Maho\ApiPlatform\Provider
 
 
         if ($operation instanceof CollectionOperationInterface) {
-            $urlKey = $this->stringFilter(array_merge($context['filters'] ?? [], $context['args'] ?? []), 'urlKey');
-            if ($urlKey !== null) {
+            $filters = array_merge($context['filters'] ?? [], $context['args'] ?? []);
+            $urlKey = $this->stringFilter($filters, 'urlKey');
+            // With scope=all, more than one root tree can have the URL key, so the list filters on it
+            if ($urlKey !== null && ($filters['scope'] ?? null) !== 'all') {
                 return $this->singleItemPaginator($this->getCategoryByUrlKey($urlKey));
             }
             return $this->getCollection($context);
@@ -237,6 +239,11 @@ final class CategoryProvider extends \Maho\ApiPlatform\Provider
         // store's active categories (including their rendered landing_page CMS blocks);
         // the search path needs it too since it applies no parent filter at all.
         $this->filterToRootTree($collection, $allTrees ? $this->readableRootIds() : null);
+
+        $urlKey = $this->stringFilter($filters, 'urlKey');
+        if ($urlKey !== null) {
+            $collection->addAttributeToFilter('url_key', $urlKey);
+        }
 
         if ($includeInMenu !== null) {
             $collection->addAttributeToFilter('include_in_menu', (int) $includeInMenu);
