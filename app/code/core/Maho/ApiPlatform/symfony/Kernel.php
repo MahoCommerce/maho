@@ -278,6 +278,11 @@ class Kernel extends BaseKernel
                 'json' => ['application/merge-patch+json'],
             ],
             'mcp' => ['enabled' => $mcpAvailable],
+            // MCP sends the message of each exception in this list, and the default list has database exceptions
+            'exception_to_status' => [
+                \Symfony\Component\Serializer\Exception\ExceptionInterface::class => 400,
+                \ApiPlatform\Metadata\Exception\InvalidArgumentException::class => 400,
+            ],
         ]);
 
         // The `mcp` extension only exists while McpBundle is registered.

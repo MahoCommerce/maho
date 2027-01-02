@@ -90,6 +90,42 @@ describe('Bundle Options, CRUD Lifecycle', function (): void {
         expect(count($emptyOptions))->toBe(0);
     });
 
+    it('takes an MCP selection that gives only the product', function (): void {
+        // The MCP server checks the arguments against the input schema, and REST takes this same selection.
+        if (!mcpPackagesInstalled()) {
+            $this->markTestSkipped('MCP packages are not installed.');
+        }
+        $token = serviceToken(['products/write', 'products/delete', 'products/read']);
+        $suffix = substr(uniqid(), -6);
+
+        $bundle = apiPost('/api/rest/v2/products', [
+            'sku' => "PEST-BUNDLE-MCP-{$suffix}",
+            'name' => 'Pest Bundle MCP',
+            'type' => 'bundle',
+            'price' => 0,
+        ], $token);
+        expect($bundle['status'])->toBeIn([200, 201]);
+        trackCreated('product', $bundle['json']['id']);
+
+        $child = apiPost('/api/rest/v2/products', [
+            'sku' => "PEST-BMCP-{$suffix}",
+            'name' => 'Bundle MCP Selection',
+            'price' => 15,
+        ], $token);
+        expect($child['status'])->toBeIn([200, 201]);
+        trackCreated('product', $child['json']['id']);
+
+        $created = mcpTool('catalog_products_bundle_options_create', [
+            'productId' => $bundle['json']['id'],
+            'title' => 'Choose Size',
+            'selections' => [['productId' => $child['json']['id']]],
+        ], $token, mcpSession($token));
+        expect(mcpRefusal($created))->toBeNull();
+
+        $options = getItems(apiGet("/api/rest/v2/products/{$bundle['json']['id']}/bundle-options"));
+        expect(array_column($options[0]['selections'] ?? [], 'productId'))->toBe([$child['json']['id']]);
+    });
+
     it('rejects bundle operations on a simple product', function (): void {
         $token = serviceToken(['products/write', 'products/delete']);
         $suffix = substr(uniqid(), -6);

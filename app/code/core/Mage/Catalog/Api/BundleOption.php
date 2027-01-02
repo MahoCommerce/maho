@@ -82,7 +82,7 @@ class BundleOption extends \Maho\ApiPlatform\Resource
     #[ApiProperty(description: 'Sort order')]
     public int $position = 0;
 
-    /** @var array<array{selectionId?: int, productId: int, sku: string, name: string, price: float, priceType: string, qty: float, canChangeQty: bool, isDefault: bool, position: int}> */
+    /** @var list<array{selectionId?: int, productId: int, sku?: string, name?: string, price?: float, priceType?: string, qty?: float, canChangeQty?: bool, isDefault?: bool, position?: int}> A read returns every field; a write needs only productId */
     #[ApiProperty(description: 'Bundle selections')]
     public array $selections = [];
 }

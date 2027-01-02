@@ -130,6 +130,11 @@ function mcpTool(string $name, array $arguments, ?string $token, ?string $sessio
     return ApiV2Helper::mcpTool($name, $arguments, $token, $sessionId, $extraHeaders);
 }
 
+function mcpRefusal(array $response): ?string
+{
+    return ApiV2Helper::mcpRefusal($response);
+}
+
 function mcpTools(?string $token, ?string $sessionId): array
 {
     return ApiV2Helper::mcpTools($token, $sessionId);

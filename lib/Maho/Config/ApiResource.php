@@ -221,6 +221,7 @@ class ApiResource extends BaseApiResource
         array $extraProperties = [],
         ?bool $map = null,
         ?array $mcp = null,
+        ?string $canonicalUriTemplate = null,
     ) {
         // Forward every locally-defined parameter except the maho-specific ones
         // to the parent constructor. get_defined_vars() keeps the parent forward

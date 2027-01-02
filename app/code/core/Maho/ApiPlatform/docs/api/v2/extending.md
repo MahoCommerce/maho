@@ -103,6 +103,12 @@ final class WidgetAttributes {}
 
 The attribute is repeatable, a single class can carry several declarations with different `uriTemplate` / `operations` sets that share one permission identity (the Cms `Media` DTO uses this pattern for `/media` and `/media/{path}`). Just give each attribute the same `mahoId` and the compiler unions their segments and GraphQL fields under one registry entry.
 
+### Array shapes and maps
+
+A PHPDoc array shape on a property, such as `list<array{productId: int, qty?: float}>`, becomes part of the JSON Schema. The MCP server checks each tool call against that schema: a key without `?` is required, and a key that the shape does not name is refused. Put a `?` on each key that a write can leave out, also when a read always returns it.
+
+A map with an ID as key needs a string key in `@var`, such as `array<string, string>`. With an `int` or `int|string` key, the JSON Schema is a list, so the MCP server refuses an object such as `{"2": "Farbe"}`. GraphQL also returns numbers and texts as a list without the keys.
+
 ## Extending the API (Third-Party Modules)
 
 All API resources extend `\Maho\ApiPlatform\Resource`, which provides an `extensions` field, an open array where modules can inject additional data without modifying core API files. The base class also provides a `toArray()` method for serializing DTOs (used by GraphQL handlers).

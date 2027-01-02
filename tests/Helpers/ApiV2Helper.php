@@ -394,6 +394,25 @@ class ApiV2Helper
     }
 
     /**
+     * Return the reason of a refused tool call, or null when the call was not refused.
+     *
+     * A client error is a tool result with `isError: true`. Every other failure is a JSON-RPC `error`.
+     *
+     * @param array{json: array, ...} $response
+     */
+    public static function mcpRefusal(array $response): ?string
+    {
+        $json = $response['json'];
+        if (isset($json['error'])) {
+            return (string) ($json['error']['message'] ?? '');
+        }
+
+        return ($json['result']['isError'] ?? false) === true
+            ? (string) ($json['result']['content'][0]['text'] ?? '')
+            : null;
+    }
+
+    /**
      * Every tool name the caller can see, following pagination cursors.
      *
      * @return array<string, array<string, mixed>> keyed by tool name
