@@ -3,7 +3,7 @@
 /**
  * HTTP client decorator that wraps Symfony HttpClient to create spans for outgoing requests and inject W3C Trace Context headers for distributed tracing.
  *
- * SPDX-FileCopyrightText: 2026 Maho <https://mahocommerce.com>
+ * SPDX-FileCopyrightText: 2026-2027 Maho <https://mahocommerce.com>
  * SPDX-License-Identifier: OSL-3.0
  * @package Maho_OpenTelemetry
  */
@@ -89,9 +89,11 @@ class Maho_OpenTelemetry_Model_Http_TracedClient implements HttpClientInterface
             // Inject W3C Trace Context headers for distributed tracing
             $propagationHeaders = $this->_tracer->getTracePropagationHeaders($urlParts['host'] ?? '', $span);
             if (!empty($propagationHeaders)) {
-                // Append last so Symfony replaces earlier names regardless of case or header format.
+                // A named entry at the end replaces every earlier value of the header, in any case or format.
+                // A raw line does not: Symfony adds it to the earlier raw lines of the same header.
                 foreach ($propagationHeaders as $name => $value) {
-                    $options['headers'][] = $name . ': ' . $value;
+                    unset($options['headers'][$name]);
+                    $options['headers'][$name] = $value;
                 }
             }
 
