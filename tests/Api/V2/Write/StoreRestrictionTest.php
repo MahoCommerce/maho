@@ -1,7 +1,7 @@
 <?php
 
 /**
- * SPDX-FileCopyrightText: 2026 Maho <https://mahocommerce.com>
+ * SPDX-FileCopyrightText: 2026-2027 Maho <https://mahocommerce.com>
  * SPDX-License-Identifier: OSL-3.0
  * @package Tests
  */
@@ -230,7 +230,12 @@ describe('Website-restricted backend product reads', function (): void {
         $denied = apiGet("/api/rest/v2/products/{$productId}?store=" . RESTRICT_STORE_CODE, $restricted);
         expect($denied['status'])->toBeIn([403, 404]);
 
-        expect(apiGet("/api/rest/v2/products/{$productId}", serviceToken(['products/read']))['status'])->toBe(200);
+        $allowed = apiGet("/api/rest/v2/products/{$productId}", serviceToken(['products/read']));
+        expect($allowed['status'])->toBe(200);
+
+        $list = apiGet('/api/rest/v2/products?store=' . RESTRICT_STORE_CODE . "&urlKey={$allowed['json']['urlKey']}", $restricted);
+        expect($list['status'])->toBe(200);
+        expect(restrictMembers($list))->toBe([]);
     });
 
 });
