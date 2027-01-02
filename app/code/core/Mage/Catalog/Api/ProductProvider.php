@@ -402,9 +402,10 @@ final class ProductProvider extends \Maho\ApiPlatform\Provider
     /**
      * Get products by urlKey, direct DB lookup
      *
+     * @param array<string, mixed> $filters
      * @return TraversablePaginator<Product>
      */
-    private function getByUrlKey(string $urlKey, int $page, int $pageSize, bool $backend): TraversablePaginator
+    private function getByUrlKey(string $urlKey, int $page, int $pageSize, array $filters, bool $backend): TraversablePaginator
     {
         $collection = \Mage::getResourceModel('catalog/product_collection')
             ->addAttributeToSelect('*')
@@ -413,6 +414,7 @@ final class ProductProvider extends \Maho\ApiPlatform\Provider
             ->setCurPage($page);
         if ($backend) {
             $collection->addAttributeToFilter('status', \Mage_Catalog_Model_Product_Status::STATUS_ENABLED);
+            $this->applyBackendFilters($collection, $filters, $this->stringFilter($filters, 'search') ?? '', false);
         } else {
             self::service()->addVisibleFilter($collection, StoreContext::getStoreId());
         }
@@ -477,7 +479,7 @@ final class ProductProvider extends \Maho\ApiPlatform\Provider
         // Handle urlKey filter, direct DB lookup, bypass search
         $urlKey = $this->stringFilter($requestFilters, 'urlKey');
         if ($urlKey !== null) {
-            return $this->getByUrlKey($urlKey, $page, $pageSize, $backend);
+            return $this->getByUrlKey($urlKey, $page, $pageSize, $requestFilters, $backend);
         }
 
         // Pick the collection source by intent. Use a fresh layer instance
