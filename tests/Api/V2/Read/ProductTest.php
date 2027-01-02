@@ -1,7 +1,7 @@
 <?php
 
 /**
- * SPDX-FileCopyrightText: 2026 Maho <https://mahocommerce.com>
+ * SPDX-FileCopyrightText: 2026-2027 Maho <https://mahocommerce.com>
  * SPDX-License-Identifier: OSL-3.0
  * @package Tests
  */
@@ -338,4 +338,17 @@ describe('GET /api/rest/v2/products - Price Filtering', function (): void {
         expect($response['status'])->toBe(400);
     });
 
+});
+
+describe('GET /api/rest/v2/products - SKU lookup', function (): void {
+
+    it('returns only the product with the SKU to a guest', function (): void {
+        $sku = getItems(apiGet('/api/rest/v2/products?pageSize=1'))[0]['sku'];
+
+        $response = apiGet('/api/rest/v2/products?sku=' . rawurlencode($sku));
+
+        expect($response['status'])->toBe(200)
+            ->and($response['json']['totalItems'])->toBe(1)
+            ->and(array_column(getItems($response), 'sku'))->toBe([$sku]);
+    });
 });

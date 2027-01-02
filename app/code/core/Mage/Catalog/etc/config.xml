@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
 <!--
-SPDX-FileCopyrightText: 2024-2026 Maho <https://mahocommerce.com>
+SPDX-FileCopyrightText: 2024-2027 Maho <https://mahocommerce.com>
 SPDX-FileCopyrightText: 2017-2025 The OpenMage Contributors <https://openmage.org>
 SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
 SPDX-License-Identifier: AFL-3.0
@@ -645,6 +645,15 @@ SPDX-License-Identifier: AFL-3.0
                 </map>
             </updates>
         </layout>
+        <product>
+            <configurable>
+                <child>
+                    <attributes>
+                        <gtin/>
+                    </attributes>
+                </child>
+            </configurable>
+        </product>
         <catalog>
             <per_page_values>
                 <grid>9,15,30</grid>

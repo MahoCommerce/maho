@@ -1,7 +1,7 @@
 <?php
 
 /**
- * SPDX-FileCopyrightText: 2026 Maho <https://mahocommerce.com>
+ * SPDX-FileCopyrightText: 2026-2027 Maho <https://mahocommerce.com>
  * SPDX-License-Identifier: OSL-3.0
  * @package Tests
  */
@@ -472,6 +472,7 @@ describe('Category list of every root tree (?scope=all)', function (): void {
 
         expect($count(apiGet('/api/rest/v2/categories?search=API%20Scope%20All%20Child', $token)))->toBe(0);
         expect($count(apiGet('/api/rest/v2/categories?search=API%20Scope%20All%20Child&scope=all', $token)))->toBe(1);
+        expect($count(apiGet('/api/rest/v2/categories?urlKey=api-scope-all-child&scope=all', $token)))->toBe(1);
     });
 
     it('keeps a store-restricted token in the root trees of its own store views', function () use ($count): void {

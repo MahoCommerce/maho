@@ -263,7 +263,7 @@ Filters work the same way, and a list tool advertises the ones its resource decl
 
 | Tool | Filters |
 |---|---|
-| `catalog_products_list` | `search`, `sku`, `barcode`, `categoryId`, `priceMin`, `priceMax`, `sortBy`, `sortDir`, `attributeFilters`, `createdFrom`, `createdTo`, `updatedSince` |
+| `catalog_products_list` | `search`, `sku`, `gtin`, `status`, `type`, `categoryId`, `priceMin`, `priceMax`, `sortBy`, `sortDir`, `attributeFilters`, `createdFrom`, `createdTo`, `updatedSince` |
 | `sales_orders_list` | `status`, `state`, `storeId`, `customerId`, `email`, `emailLike`, `incrementId`, `createdFrom`, `createdTo`, `updatedSince` |
 | `customers_customers_list` | `search`, `email`, `telephone` |
 | `content_cms_pages_list`, `content_cms_blocks_list` | `identifier`, `search`, `createdFrom`, `createdTo`, `updatedSince` |
@@ -295,7 +295,7 @@ The advertised set is derived from the resource's canonical GraphQL collection q
 Where a resource exposes both a top-level collection and a scoped variant, `/orders` and `/customers/me/orders`, only the top-level one carries the declared filters; the scoped variant reads a different set in its provider.
 
 !!! note "What is deliberately not filterable"
-    Storefront-facing collections hard-code their own visibility rules, so there is no filter to see past them: `catalog_products_list` is limited to enabled, catalog-visible products (a text `search` goes through the search index, so it matches search-visible products, a slightly different set), and `content_cms_pages_list`, `catalog_categories_list` and `content_blog_posts_list` to active records, with blog posts scheduled in the future hidden too. A disabled product is not reachable through the product list on any token, by design. Sub-resource lists (`catalog_products_media_list`, `sales_orders_invoices_list`, customer addresses) take the parent id and return a handful of rows, so they carry no filters beyond it. Customer date and group filtering is not available yet: that provider searches through hand-built SQL that needs porting to the collection API first.
+    Storefront-facing collections hard-code their own visibility rules, so there is no filter to see past them: for a guest or a customer, `catalog_products_list` is limited to enabled, catalog-visible products (a text `search` goes through the search index, so it matches search-visible products, a slightly different set, and an exact `sku` or `gtin` finds both), and `content_cms_pages_list`, `catalog_categories_list` and `content_blog_posts_list` to active records, with blog posts scheduled in the future hidden too. An admin, or an API token with product access, also gets the disabled and hidden products, within the websites that the token can read, and can filter by `status` and `type`. Sub-resource lists (`catalog_products_media_list`, `sales_orders_invoices_list`, customer addresses) take the parent id and return a handful of rows, so they carry no filters beyond it. Customer date and group filtering is not available yet: that provider searches through hand-built SQL that needs porting to the collection API first.
 
 ## Tool visibility
 

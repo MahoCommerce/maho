@@ -1,7 +1,7 @@
 <?php
 
 /**
- * SPDX-FileCopyrightText: 2026 Maho <https://mahocommerce.com>
+ * SPDX-FileCopyrightText: 2026-2027 Maho <https://mahocommerce.com>
  * SPDX-License-Identifier: OSL-3.0
  * @package Maho_ApiPlatform
  */
@@ -254,8 +254,6 @@ class AdminGraphQlController
                 => $this->productHandler->handleGetProduct($variables),
             'productBySku', 'getProductBySku', 'GetProductBySku'
                 => $this->productHandler->handleGetProductBySku($variables),
-            'productByBarcode', 'getProductByBarcode', 'GetProductByBarcode'
-                => $this->productHandler->handleGetProductByBarcode($variables),
             'products', 'searchProducts', 'getProducts', 'GetProducts', 'SearchProducts'
                 => $this->productHandler->handleSearchProducts($variables, $context),
             'getConfigurableProduct', 'GetConfigurableProduct'

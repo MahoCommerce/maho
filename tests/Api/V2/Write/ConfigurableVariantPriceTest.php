@@ -1,7 +1,7 @@
 <?php
 
 /**
- * SPDX-FileCopyrightText: 2026 Maho <https://mahocommerce.com>
+ * SPDX-FileCopyrightText: 2026-2027 Maho <https://mahocommerce.com>
  * SPDX-License-Identifier: OSL-3.0
  * @package Tests
  */
@@ -104,9 +104,10 @@ beforeEach(function (): void {
 
     // The child price differs from the parent price, so a test fails if the API uses the child price
     $childIds = [];
-    foreach ($options as $option) {
+    foreach ($options as $i => $option) {
         $childIds[] = (int) variantPriceCreateProduct(Mage_Catalog_Model_Product_Type::TYPE_SIMPLE, [
             'price' => 150.0,
+            'gtin' => "400638133393{$i}",
             $code => (int) $option['value'],
             'visibility' => Mage_Catalog_Model_Product_Visibility::VISIBILITY_NOT_VISIBLE,
         ])->getId();
@@ -260,4 +261,10 @@ it('never prices a variant below zero', function (): void {
     expect($read['cartPrice'])->toBe(0.0)
         ->and((float) $read['variant']['price'])->toBe(0.0)
         ->and((float) $read['variant']['finalPrice'])->toBe(0.0);
+});
+
+it('gives the GTIN of each variant', function (): void {
+    $product = apiGet("/api/rest/v2/products/{$this->parentId}");
+
+    expect(array_column($product['json']['variants'], 'gtin'))->toEqualCanonicalizing(['4006381333930', '4006381333931']);
 });

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * SPDX-FileCopyrightText: 2026 Maho <https://mahocommerce.com>
+ * SPDX-FileCopyrightText: 2026-2027 Maho <https://mahocommerce.com>
  * SPDX-License-Identifier: OSL-3.0
  * @package Mage_Catalog
  */
@@ -57,7 +57,6 @@ final class ProductProcessor extends \Maho\ApiPlatform\Processor
         'metaTitle' => 'meta_title',
         'metaDescription' => 'meta_description',
         'metaKeywords' => 'meta_keyword',
-        'barcode' => 'barcode',
         'pageLayout' => 'page_layout',
         'cost' => 'cost',
         'msrp' => 'msrp',

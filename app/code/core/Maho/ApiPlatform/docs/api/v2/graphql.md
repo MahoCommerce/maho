@@ -40,7 +40,7 @@ API Platform derives every **custom** GraphQL field name as `lcfirst(operationNa
 Two consequences worth knowing:
 
 - **The signed-in customer is `currentCustomer`** (not `me`), a guest cart/order is `guestCart` / `guestOrder`, and a caller's own collections are `myAddresses` / `myReviews` / `myWishlistItems` / `myRevocationRequests`.
-- **Natural-key lookups are collection filter arguments, not separate `by<X>` queries.** Filter the collection to fetch by a key: `products(sku:)`, `products(barcode:)`, `categories(urlKey:)`, `attributes(entityType:, code:)`, `cmsPages(identifier:)`, `cmsBlocks(identifier:)` - each returns the 0-or-1 match.
+- **Natural-key lookups are collection filter arguments, not separate `by<X>` queries.** Filter the collection to fetch by a key: `products(sku:)`, `products(gtin:)`, `categories(urlKey:)`, `attributes(entityType:, code:)`, `cmsPages(identifier:)`, `cmsBlocks(identifier:)` - each returns the 0-or-1 match. With `scope: "all"`, `categories`, `cmsPages` and `cmsBlocks` return every match.
 
 ## Reference
 
@@ -50,7 +50,7 @@ Item queries take a node IRI (`id: "/api/rest/v2/products/123"`); collection que
 
 | Resource | Queries | Mutations |
 |---|---|---|
-| Product | `product(id:)`, `products` - filters `sku:`, `barcode:`, `search:`. The parts of a product that REST serves under `/products/{productId}/...` are read through the fields of `product`: `customOptions`, `tierPrices`, `mediaGallery`, `bundleOptions`, `configurableOptions`, `downloadableLinks`, `groupedProducts`, `relatedProducts`, `crosssellProducts` and `upsellProducts`. Group prices have no GraphQL field: read them through REST, `/products/{productId}/group-prices` | - (writes are REST-only) |
+| Product | `product(id:)`, `products` - filters `sku:`, `gtin:`, `search:`. The parts of a product that REST serves under `/products/{productId}/...` are read through the fields of `product`: `customOptions`, `tierPrices`, `mediaGallery`, `bundleOptions`, `configurableOptions`, `downloadableLinks`, `groupedProducts`, `relatedProducts`, `crosssellProducts` and `upsellProducts`. Group prices have no GraphQL field: read them through REST, `/products/{productId}/group-prices` | - (writes are REST-only) |
 | Category | `category(id:)`, `categories` - filter `urlKey:`, `categoryProducts(id:)` | - |
 | Attribute | `attribute(id:)`, `attributes(entityType:)` - filters `code:`, `search:` | - |
 | Attribute set | `attributeSet(id:)`, `attributeSets(entityType:)` | - |

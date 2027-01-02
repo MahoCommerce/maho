@@ -1,7 +1,7 @@
 <?php
 
 /**
- * SPDX-FileCopyrightText: 2026 Maho <https://mahocommerce.com>
+ * SPDX-FileCopyrightText: 2026-2027 Maho <https://mahocommerce.com>
  * SPDX-License-Identifier: OSL-3.0
  * @package Mage_Catalog
  */
@@ -35,8 +35,6 @@ use Maho\ApiPlatform\Service\StoreContext;
  * @phpstan-type ProductIdVariables array{id?: mixed, productId?: mixed, ...<array-key, mixed>}
  * The variables of a query for one product by SKU.
  * @phpstan-type SkuVariables array{sku?: mixed, ...<array-key, mixed>}
- * The variables of a query for one product by barcode.
- * @phpstan-type BarcodeVariables array{barcode?: mixed, ...<array-key, mixed>}
  * The variables of a product search. query is the other name of search, and limit is the other name of pageSize.
  * - categoryId: the category that the products must be in
  * @phpstan-type SearchVariables array{search?: mixed, query?: mixed, page?: mixed, pageSize?: mixed, limit?: mixed, categoryId?: mixed, ...<array-key, mixed>}
@@ -96,25 +94,6 @@ class ProductQueryHandler
             $this->productProvider->getProductBySku($sku, false),
         );
         return ['productBySku' => $dto ? $dto->toArray() : null];
-    }
-
-    /**
-     * Handle getProductByBarcode query
-     *
-     * @param BarcodeVariables $variables
-     * @return array{productByBarcode: array<string, mixed>|null}
-     */
-    public function handleGetProductByBarcode(array $variables): array
-    {
-        AdminAcl::checkResource(Product::class);
-        $barcode = RequestInput::of($variables)->string('barcode');
-        if (!$barcode) {
-            throw ValidationException::requiredField('barcode');
-        }
-        $dto = $this->productProvider->assertBackendProductAccess(
-            $this->productProvider->getProductByBarcode($barcode, false),
-        );
-        return ['productByBarcode' => $dto ? $dto->toArray() : null];
     }
 
     /**

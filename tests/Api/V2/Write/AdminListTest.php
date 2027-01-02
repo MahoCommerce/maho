@@ -1,7 +1,7 @@
 <?php
 
 /**
- * SPDX-FileCopyrightText: 2026 Maho <https://mahocommerce.com>
+ * SPDX-FileCopyrightText: 2026-2027 Maho <https://mahocommerce.com>
  * SPDX-License-Identifier: OSL-3.0
  * @package Tests
  */
@@ -263,6 +263,9 @@ describe('GET /api/rest/v2/products for backend callers', function (): void {
         expect(adminListIds($disabled))->toBe([$catalog['disabled']]);
         expect($disabled['json']['member'][0]['status'])->toBe('disabled');
 
+        $urlKey = $disabled['json']['member'][0]['urlKey'];
+        expect(adminListIds(apiGet("/api/rest/v2/products?urlKey={$urlKey}&status=disabled", adminToken())))->toBe([$catalog['disabled']]);
+
         expect(adminListIds(apiGet("/api/rest/v2/products?sku={$sku}&status=enabled", adminToken())))->toBe([$catalog['hidden']]);
         expect(adminListIds(apiGet("/api/rest/v2/products?sku={$sku}&type=virtual", adminToken())))->toBe([$catalog['hidden']]);
         expect(apiGet('/api/rest/v2/products?status=archived', adminToken())['status'])->toBe(400);
@@ -314,7 +317,7 @@ describe('GET /api/rest/v2/products for backend callers', function (): void {
     it('keeps the public list to enabled, visible products', function (): void {
         $catalog = adminListCatalog();
 
-        $response = apiGet('/api/rest/v2/products?itemsPerPage=100&status=disabled&sku=' . urlencode($catalog['token']));
+        $response = apiGet('/api/rest/v2/products?itemsPerPage=100&status=disabled');
         expect($response['status'])->toBe(200);
         foreach ($response['json']['member'] as $product) {
             expect($product['status'])->toBe('enabled');
@@ -322,6 +325,43 @@ describe('GET /api/rest/v2/products for backend callers', function (): void {
 
         $response = apiGet("/api/rest/v2/products?categoryId={$catalog['category']}", customerToken());
         expect(adminListIds($response))->toBe([]);
+
+        foreach (['DISABLED', 'HIDDEN'] as $name) {
+            $response = apiGet('/api/rest/v2/products?sku=' . urlencode("PEST-ADMLIST-{$name}-{$catalog['token']}"));
+            expect($response['status'])->toBe(200)
+                ->and(adminListIds($response))->toBe([]);
+        }
+    });
+
+    it('finds products by GTIN: all of them for an admin, only the visible one for a guest', function (): void {
+        ApiV2Helper::ensureMahoBootstrapped();
+        $gtin = (string) random_int(1000000000000, 9999999999999);
+        $ids = [];
+        foreach ([Mage_Catalog_Model_Product_Status::STATUS_DISABLED, Mage_Catalog_Model_Product_Status::STATUS_ENABLED] as $status) {
+            $product = Mage::getModel('catalog/product')
+                ->setStoreId(Mage_Catalog_Model_Abstract::DEFAULT_STORE_ID)
+                ->setSku("PEST-GTIN-{$status}-{$gtin}")
+                ->setName("Pest GTIN {$status}")
+                ->setPrice(10)
+                ->setStatus($status)
+                ->setVisibility(Mage_Catalog_Model_Product_Visibility::VISIBILITY_BOTH)
+                ->setTypeId(Mage_Catalog_Model_Product_Type::TYPE_SIMPLE)
+                ->setAttributeSetId(4)
+                ->setTaxClassId(0)
+                ->setWebsiteIds([1])
+                ->setStockData(['use_config_manage_stock' => 1, 'qty' => 5, 'is_in_stock' => 1])
+                ->setData('gtin', $gtin)
+                ->save();
+            trackCreated('product', (int) $product->getId());
+            $ids[$status] = (int) $product->getId();
+        }
+        Mage::app()->cleanCache();
+
+        expect(adminListIds(apiGet("/api/rest/v2/products?gtin={$gtin}", adminToken())))->toEqualCanonicalizing(array_values($ids));
+
+        $response = apiGet("/api/rest/v2/products?gtin={$gtin}");
+        expect(adminListIds($response))->toBe([$ids[Mage_Catalog_Model_Product_Status::STATUS_ENABLED]])
+            ->and($response['json']['member'][0]['gtin'])->toBe($gtin);
     });
 });
 
